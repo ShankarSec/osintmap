@@ -1,0 +1,22 @@
+{
+  "domain": "example.com",
+  "from": "2026-11-01T09:30:00Z",
+  "to": "2026-11-02T09:30:00Z",
+  "changes": [
+    {
+      "domain": "exampl3.com",
+      "kind": "mx-added",
+      "detail": "started accepting mail: 10 mx.parked-mail.test"
+    },
+    {
+      "domain": "exampl3.com",
+      "kind": "cert-issued",
+      "detail": "new TLS certificate issued"
+    },
+    {
+      "domain": "exampl3.com",
+      "kind": "level-up",
+      "detail": "risk rose from low to high"
+    }
+  ]
+}

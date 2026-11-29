@@ -1,0 +1,62 @@
+name: build
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        go: ["1.22", "stable"]   # oldest supported and current
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: ${{ matrix.go }}
+      - run: go vet ./...
+      # the race detector needs cgo; the *shipped* binaries are built with CGO_ENABLED=0 below
+      - if: matrix.os == 'ubuntu-latest'
+        run: go test -race -cover ./...
+      - if: matrix.os != 'ubuntu-latest'
+        run: go test ./...
+      - name: govulncheck (standard-library CVEs of the toolchain)
+        if: matrix.os == 'ubuntu-latest' && matrix.go == 'stable'
+        run: go run golang.org/x/vuln/cmd/govulncheck@v1.1.4 ./...
+      - name: gofmt
+        if: matrix.os == 'ubuntu-latest'
+        run: test -z "$(gofmt -l .)"
+
+  binaries:
+    needs: test
+    runs-on: ubuntu-latest
+    env:
+      CGO_ENABLED: "0"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+      - name: Cross-compile (pure Go, no cgo)
+        run: |
+          mkdir -p dist
+          V="${GITHUB_REF_NAME#v}"
+          [ -n "$V" ] || V=dev
+          LD="-s -w -X osintmap/internal/product.Version=$V"
+          GOOS=linux   GOARCH=amd64 go build -trimpath -ldflags "$LD" -o dist/osintmap-linux-amd64 ./cmd/osintmap
+          GOOS=linux   GOARCH=arm64 go build -trimpath -ldflags "$LD" -o dist/osintmap-linux-arm64 ./cmd/osintmap
+          GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "$LD" -o dist/osintmap.exe ./cmd/osintmap
+          (cd dist && sha256sum osintmap* > SHA256SUMS.txt)
+      - name: Smoke test the Linux binary
+        run: |
+          ./dist/osintmap-linux-amd64 version
+          ./dist/osintmap-linux-amd64 email testdata/emails --no-dkim-dns -q --out /tmp/osintmap-ci
+      - uses: actions/upload-artifact@v4
+        with:
+          name: osintmap-binaries
+          path: dist/

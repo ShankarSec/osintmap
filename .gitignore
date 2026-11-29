@@ -1,0 +1,8 @@
+# build output
+dist/
+*.exe
+/osintmap
+# local data produced by the tool
+data/
+reports/
+osintmap.json

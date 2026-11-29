@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="OSINTMAP — Attack Surface Intelligence Platform">
+<meta name="color-scheme" content="dark light">
+<title>OSINTMAP — Attack Surface Intelligence Platform</title>
+<link id="theme-css" rel="stylesheet" href="/theme.css?name=midnight">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ACCESS GATE ------------------------------------------------------------- -->
+<div id="login" class="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+  <div class="gate-grid" aria-hidden="true"></div>
+  <div class="gate-card">
+    <div class="gate-emblem" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    <div class="gate-kicker">Attack Surface Intelligence Platform</div>
+    <h1 id="gate-title" class="gate-title">OSINT<span>MAP</span></h1>
+    <p class="gate-sub">Continuous visibility across the assets, providers and exposures that define your organisation's perimeter.</p>
+    <div class="gate-fields">
+      <label class="field">
+        <span>Access profile (server-defined)</span>
+        <select id="gate-role" disabled aria-describedby="gate-role-note">
+          <option value="Admin">Admin</option>
+          <option value="Analyst">Analyst</option>
+          <option value="Investigator">Investigator</option>
+          <option value="Viewer">Viewer</option>
+        </select>
+        <span id="gate-role-note" class="muted small">Set by local server configuration; browser headers cannot change it.</span>
+      </label>
+      <label class="field">
+        <span>Visual theme</span>
+        <select id="gate-theme">
+          <option value="midnight">Midnight</option>
+          <option value="arctic">Arctic</option>
+          <option value="cyber">Cyber</option>
+        </select>
+      </label>
+    </div>
+    <button id="gate-enter" class="primary-btn" type="button">Enter workspace <span aria-hidden="true">→</span></button>
+    <p class="gate-note">Local access · no credentials required · passive by default</p>
+    <p id="gate-brand" class="gate-brand">Created by Shankar M</p>
+  </div>
+  <div class="gate-foot" aria-hidden="true"><span>OSINTMAP / LOCAL EDITION</span><span id="gate-version">v1.0.0</span></div>
+</div>
+
+<!-- APPLICATION ------------------------------------------------------------- -->
+<div id="app" class="app" hidden>
+
+  <aside class="rail" aria-label="Primary navigation">
+    <div class="rail-brand">
+      <div class="emblem" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="brand-text"><b>OSINTMAP</b><small>INTELLIGENCE PLATFORM</small></div>
+    </div>
+
+    <nav class="rail-nav" id="nav" aria-label="Workspace sections">
+      <div class="nav-group-label">COMMAND</div>
+      <button type="button" data-view="command" data-tier="advanced" class="nav-item on" aria-label="Command Center" title="Command Center"><span class="nav-num" aria-hidden="true">01</span><span>Command Center</span></button>
+      <button type="button" data-view="reports" data-tier="advanced" class="nav-item" aria-label="Report Library" title="Report Library"><span class="nav-num" aria-hidden="true">02</span><span>Report Library</span></button>
+      <button type="button" data-view="report" data-tier="advanced" class="nav-item" aria-label="Investigation" title="Investigation"><span class="nav-num" aria-hidden="true">03</span><span>Investigation</span></button>
+      <button type="button" data-view="constellation" data-tier="advanced" class="nav-item sig" aria-label="Constellation" title="Constellation"><span class="nav-num" aria-hidden="true">04</span><span>Constellation</span></button>
+      <div class="nav-group-label">INTELLIGENCE</div>
+      <button type="button" data-view="assets" data-tier="advanced" class="nav-item" aria-label="Asset Inventory" title="Asset Inventory"><span class="nav-num" aria-hidden="true">05</span><span>Asset Inventory</span></button>
+      <button type="button" data-view="findings" data-tier="advanced" class="nav-item" aria-label="Findings" title="Findings"><span class="nav-num" aria-hidden="true">06</span><span>Findings</span></button>
+      <button type="button" data-view="providers" data-tier="advanced" class="nav-item" aria-label="Providers" title="Providers"><span class="nav-num" aria-hidden="true">07</span><span>Providers</span></button>
+      <button type="button" data-view="evidence" data-tier="advanced" class="nav-item" aria-label="Evidence" title="Evidence"><span class="nav-num" aria-hidden="true">08</span><span>Evidence</span></button>
+      <button type="button" data-view="timeline" data-tier="advanced" class="nav-item" aria-label="Timeline" title="Timeline"><span class="nav-num" aria-hidden="true">09</span><span>Timeline</span></button>
+      <div class="nav-group-label">SYSTEM</div>
+      <button type="button" data-view="search" data-tier="advanced" class="nav-item" aria-label="Global Search" title="Global Search"><span class="nav-num" aria-hidden="true">10</span><span>Global Search</span></button>
+      <button type="button" data-view="exports" data-tier="advanced" class="nav-item" aria-label="Exports" title="Exports"><span class="nav-num" aria-hidden="true">11</span><span>Exports</span></button>
+      <button type="button" data-view="audit" data-tier="advanced" class="nav-item" aria-label="Audit Trail" title="Audit Trail"><span class="nav-num" aria-hidden="true">12</span><span>Audit Trail</span></button>
+      <button type="button" data-view="plugins" data-tier="advanced" class="nav-item" aria-label="Plugins" title="Plugins"><span class="nav-num" aria-hidden="true">13</span><span>Plugins</span></button>
+      <button type="button" data-view="settings" data-tier="advanced" class="nav-item" aria-label="Settings" title="Settings"><span class="nav-num" aria-hidden="true">14</span><span>Settings</span></button>
+      <div class="nav-group-label">V2 WORKSPACE</div>
+      <button type="button" data-view="v2dashboard" data-tier="simple" class="nav-item" aria-label="Dashboard v2" title="Dashboard v2"><span class="nav-num" aria-hidden="true">15</span><span>Dashboard</span></button>
+      <button type="button" data-view="v2ips" data-tier="simple" class="nav-item" aria-label="IP Analysis" title="IP Analysis"><span class="nav-num" aria-hidden="true">16</span><span>IP Analysis</span></button>
+      <button type="button" data-view="v2email" data-tier="simple" class="nav-item" aria-label="Email Analysis" title="Email Analysis"><span class="nav-num" aria-hidden="true">17</span><span>Email Analysis</span></button>
+      <button type="button" data-view="v2investigations" data-tier="advanced" class="nav-item" aria-label="Investigations" title="Investigations"><span class="nav-num" aria-hidden="true">18</span><span>Investigations</span></button>
+      <button type="button" data-view="v2cases" data-tier="advanced" class="nav-item" aria-label="Cases" title="Cases"><span class="nav-num" aria-hidden="true">17</span><span>Cases</span></button>
+      <button type="button" data-view="v2emails" data-tier="advanced" class="nav-item" aria-label="Email Analysis" title="Email Analysis"><span class="nav-num" aria-hidden="true">18</span><span>Email Analysis</span></button>
+      <button type="button" data-view="v2auth" data-tier="advanced" class="nav-item" aria-label="Authentication" title="Authentication"><span class="nav-num" aria-hidden="true">19</span><span>Authentication</span></button>
+      <button type="button" data-view="v2iocs" data-tier="simple" class="nav-item" aria-label="IOC Explorer" title="IOC Explorer"><span class="nav-num" aria-hidden="true">20</span><span>IOC Explorer</span></button>
+      <button type="button" data-view="v2campaigns" data-tier="advanced" class="nav-item" aria-label="Campaign Center" title="Campaign Center"><span class="nav-num" aria-hidden="true">21</span><span>Campaign Center</span></button>
+      <button type="button" data-view="v2graph" data-tier="advanced" class="nav-item" aria-label="Correlation Graph" title="Correlation Graph"><span class="nav-num" aria-hidden="true">22</span><span>Correlation Graph</span></button>
+      <button type="button" data-view="v2mitre" data-tier="advanced" class="nav-item" aria-label="MITRE Center" title="MITRE Center"><span class="nav-num" aria-hidden="true">23</span><span>MITRE Center</span></button>
+      <button type="button" data-view="v2evidence" data-tier="advanced" class="nav-item" aria-label="Evidence Vault" title="Evidence Vault"><span class="nav-num" aria-hidden="true">24</span><span>Evidence Vault</span></button>
+      <button type="button" data-view="v2reports" data-tier="simple" class="nav-item" aria-label="Reports v2" title="Reports v2"><span class="nav-num" aria-hidden="true">25</span><span>Reports v2</span></button>
+    </nav>
+
+    <div class="rail-foot">
+      <div class="health-dot" aria-hidden="true"></div>
+      <div><b id="rail-status">SYSTEM ONLINE</b><small id="rail-detail">Local · offline · passive</small></div>
+    </div>
+  </aside>
+
+  <div class="workspace">
+    <header class="topbar">
+      <div class="crumb"><span id="crumb-view">Command Center</span><i aria-hidden="true">/</i><span id="crumb-target">All targets</span></div>
+      <div class="top-actions">
+        <label class="searchbox" for="global-search">
+          <span class="search-icon" aria-hidden="true"></span>
+          <input id="global-search" type="search" placeholder="Search everything…" aria-label="Global search" autocomplete="off">
+          <kbd>/</kbd>
+        </label>
+        <button id="mode-toggle" class="soft-btn" type="button" aria-label="Switch interface mode">Mode: Advanced</button>
+        <button id="new-scan" class="soft-btn" type="button" aria-label="Start a new passive scan">New scan</button>
+        <button id="target-picker" class="soft-btn" type="button" aria-label="Select target">Select target</button>
+        <label class="theme-pick" for="theme"><span>Theme</span>
+          <select id="theme" aria-label="Colour theme"><option value="midnight">Midnight</option><option value="arctic">Arctic</option><option value="cyber">Cyber</option></select>
+        </label>
+        <button id="role-chip" class="role-chip" type="button" title="Working role">Administrator</button>
+        <button id="about-btn" class="icon-btn" type="button" aria-label="About OSINTMAP">?</button>
+      </div>
+    </header>
+    <div class="view-scroll" id="view-scroll"><main id="view" tabindex="-1"></main></div>
+  </div>
+
+  <aside id="sidepanel" class="side-panel" hidden aria-label="Detail panel">
+    <div class="panel-head"><div><small id="panel-kicker">DETAIL</small><h2 id="panel-title">Inspector</h2></div><button id="panel-close" class="icon-btn" type="button" aria-label="Close panel">×</button></div>
+    <div id="panel-body" class="panel-body"></div>
+  </aside>
+</div>
+
+<!-- NEW SCAN ----------------------------------------------------------------- -->
+<div id="scan-modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="scan-modal-title">
+  <div class="modal-card">
+    <div class="modal-head"><h2 id="scan-modal-title">New passive scan</h2><button class="icon-btn" data-close-modal="scan-modal" type="button" aria-label="Close">×</button></div>
+    <div class="modal-body">
+      <p class="muted small">Collects public DNS, certificate and registration observations. The target is not contacted unless you explicitly use the CLI with <code>--probe</code>.</p>
+      <label class="field"><span>Domain</span><input id="scan-domain" type="text" placeholder="example.com" autocomplete="off" aria-describedby="scan-hint"></label>
+      <p id="scan-hint" class="muted tiny">Use only domains you own or are authorised to assess. Results appear in Reports and Command Center.</p>
+      <div class="row"><button id="scan-submit" class="primary-btn" type="button">Start scan</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- TARGET PICKER ------------------------------------------------------------ -->
+<div id="target-modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="target-modal-title">
+  <div class="modal-card">
+    <div class="modal-head"><h2 id="target-modal-title">Select investigation</h2><button class="icon-btn" data-close-modal="target-modal" type="button" aria-label="Close">×</button></div>
+    <div id="target-list" class="modal-body"></div>
+  </div>
+</div>
+
+<!-- ABOUT -------------------------------------------------------------------- -->
+<div id="about-modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="about-title">
+  <div class="modal-card about-card">
+    <div class="modal-head"><h2 id="about-title">About OSINTMAP</h2><button class="icon-btn" data-close-modal="about-modal" type="button" aria-label="Close">×</button></div>
+    <div class="modal-body">
+      <div class="about-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <p class="about-tagline" id="about-tagline">Attack Surface Intelligence Platform</p>
+      <div id="about-facts" class="about-facts"></div>
+      <p class="about-brand" id="about-brand">Created and Maintained by Shankar M</p>
+      <p class="about-note">Passive by design. Every indicator is defanged and every finding is traceable to recorded evidence. No external services are required to explore your workspace.</p>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="charts.js"></script>
+<script src="constellation.js"></script>
+<script src="v2.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+id,severity,category,asset,title,detail,recommendation,evidence
+F001,medium,registration,example.com,Domain expires in under 30 days,17 days left (expiry date 2026-11-20).,Renew and enable auto-renew.,
+F002,low,headers,dev-portal.example.com,Missing security headers,"Not set: Strict-Transport-Security, X-Frame-Options.",Add the missing headers at the web server or CDN.,E0001 E0007
+F003,low,exposure,dev-portal.example.com,Sensitive-sounding host is publicly resolvable,"The name contains ""dev"", which often indicates an internal, test or admin system.",Confirm it must be public; restrict it behind VPN/SSO if not.,E0001 E0007
+F004,low,exposure,staging.example.com,Sensitive-sounding host is publicly resolvable,"The name contains ""staging"", which often indicates an internal, test or admin system.",Confirm it must be public; restrict it behind VPN/SSO if not.,E0001 E0011
+F005,low,exposure,vpn.example.com,Sensitive-sounding host is publicly resolvable,"The name contains ""vpn"", which often indicates an internal, test or admin system.",Confirm it must be public; restrict it behind VPN/SSO if not.,E0001 E0012
+F006,low,headers,www.example.com,Missing security headers,"Not set: Content-Security-Policy, Referrer-Policy.",Add the missing headers at the web server or CDN.,E0001 E0013
+F007,info,exposure,dev-portal.example.com,Server banner discloses a version,"Server header: ""Apache/2.4.57"".",Hide version numbers from the Server header.,E0001 E0007
+F008,info,email-auth,example.com,SPF uses soft-fail (~all),"Soft-fail is common, but -all gives stronger protection once mail flows are known.",,E0002 E0003 E0004
+F009,info,exposure,www.example.com,Server banner discloses a version,"Server header: ""nginx/1.24.0"".",Hide version numbers from the Server header.,E0001 E0013

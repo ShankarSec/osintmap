@@ -1,0 +1,5 @@
+# local breach list (fictional data, RFC 2606 / documentation domains only)
+alice@example.com:Winter2024!
+bob@mail.example.com,hunter2
+carol@unrelated.test:xyz
+vpn.example.com

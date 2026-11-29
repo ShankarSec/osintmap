@@ -1,0 +1,11 @@
+Received: from mail.example.com (mail.example.com [203.0.113.25]) by mx.example.net with ESMTPS; Tue, 10 Nov 2026 09:00:00 +0000
+Authentication-Results: mx.example.net; spf=pass smtp.mailfrom=newsletter@example.com; dkim=pass header.d=example.com; dmarc=pass header.from=example.com
+Return-Path: <newsletter@example.com>
+From: Example News <newsletter@example.com>
+To: user@example.net
+Subject: Your weekly digest
+Date: Tue, 10 Nov 2026 09:00:00 +0000
+Message-ID: <digest-1@example.com>
+Content-Type: text/plain; charset=utf-8
+
+Hello, here is this week's digest. Read more at https://www.example.com/news

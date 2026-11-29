@@ -1,0 +1,42 @@
+name: release
+# Tag vX.Y.Z -> reproducible static binaries + SPDX SBOM + one SHA256SUMS.txt,
+# attached to exactly one GitHub release. Supply-chain artefacts are part of
+# this single job so two workflows never race to create the same release.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      CGO_ENABLED: "0"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+      - run: go vet ./... && go test ./...
+      - name: Build binaries
+        run: |
+          V="${GITHUB_REF_NAME#v}"; C="$(git rev-parse --short HEAD)"
+          LD="-s -w -X osintmap/internal/product.Version=$V -X osintmap/internal/scan.Commit=$C"
+          mkdir -p dist
+          for t in linux/amd64 linux/arm64 windows/amd64 windows/arm64 darwin/amd64 darwin/arm64; do
+            os=${t%/*}; arch=${t#*/}; ext=""; [ "$os" = windows ] && ext=".exe"
+            GOOS=$os GOARCH=$arch go build -trimpath -ldflags "$LD" -o "dist/osintmap-$os-$arch$ext" ./cmd/osintmap
+          done
+      - name: Generate SPDX SBOM
+        uses: anchore/sbom-action@v0
+        with:
+          path: .
+          output-file: dist/sbom.spdx.json
+      - name: Hash release artefacts
+        run: (cd dist && sha256sum osintmap-* sbom.spdx.json > SHA256SUMS.txt)
+      - name: Publish one release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/* --verify-tag --generate-notes

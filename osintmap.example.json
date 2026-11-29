@@ -1,0 +1,40 @@
+{
+  "data_dir": "data",
+  "reports_dir": "reports",
+  "user_agent": "osintmap/1.0.0 (+passive OSINT research tool)",
+  "timeout_sec": 15,
+  "ui_role": "Admin",
+  "workers": 20,
+  "rate_limit_ms": 500,
+  "cache_ttl_minutes": 360,
+  "sources": [
+    "crtsh",
+    "certspotter",
+    "otx"
+  ],
+  "dns_server": "",
+  "api_keys": {},
+  "leak_providers": ["hudsonrock", "proxynova", "local", "hibp"],
+  "leaks_file": "",
+  "max_attachment_mb": 25,
+  "protected_domains": [],
+  "protected_brands": [],
+  "brand_profiles": [
+    {
+      "id": "example-brand",
+      "name": "Example Brand",
+      "official_domains": ["example-brand.com"],
+      "regional_domains": [],
+      "subsidiaries": [],
+      "email_domains": [],
+      "keywords": ["examplebrand"],
+      "sender_identities": [],
+      "impersonation_patterns": [],
+      "authorized_domains": [],
+      "source": "analyst",
+      "last_verified": "2026-11-18",
+      "enabled": true
+    }
+  ],
+  "ui_port": 8787
+}

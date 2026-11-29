@@ -1,0 +1,22 @@
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=signer.test; s=selector1;
+	h=from:to:subject:date:message-id; bh=T8yfAgz2qXSZaPwYByOWpRP75r7sm4auhx+JpSa9fUI=;
+	b=qwCmO3MRPiiB08weg/RPdh12NaK5/JQORdP2pPryj1dsw9TWUfkRJxT21N9q
+	SlY5ySxfHL44k4oX5ay0NhbxtKaYZUWTfQN9Wgq2UDO434Q3UhkQ5YvlRlqe
+	olfoHN2cbwvm/fKqQVEDN2aad6+N8fVEv98SE60lRula5iwm2za1sHmisuwU
+	TJ94sZ2VgOe9sTtKgu8WZedRXw5BzL5nThSdq8sW7fksM34tWbLERzuHtYG2
+	7LVdTn4WnkkffroNZlB4HM29HdDaRy/13mc2+0jTr/4FHnAwG/gaEN0HD9yH
+	B+mGEPCkytAcVqOcKQ1K2qVK2BT0fUkunTRjzQNNlA==
+From: Alice <alice@signer.test>
+To: bob@example.net
+Subject: Quarterly report!
+Date: Mon, 09 Nov 2026 12:00:00 +0000
+Message-ID: <d1@signer.test>
+MIME-Version: 1.0
+Content-Type: text/plain
+
+Hello Bob,
+
+The  report is attached	 
+in the portal.
+
+

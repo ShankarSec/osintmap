@@ -1,0 +1,2972 @@
+[
+  {
+    "id": "E0001",
+    "kind": "http",
+    "source": "crtsh",
+    "target": "http://127.0.0.1:43045/?q=%25.example.com\u0026output=json",
+    "fetched_at": "2026-11-02T20:04:05.190813789Z",
+    "status": "200",
+    "bytes": 810,
+    "sha256": "fc58950009d2c9c28d4f79b4ea13977c5ced4a71b3c8bf6c125c3aa02c52072e"
+  },
+  {
+    "id": "E0002",
+    "kind": "dns",
+    "source": "dns",
+    "target": "example.com NS/MX/TXT/DMARC",
+    "fetched_at": "2026-11-02T20:04:05.190932871Z",
+    "status": "ok",
+    "bytes": 243,
+    "sha256": "2e2e5bc8e0f3e32965561d3ad57e078241790f6eb37866a01c913515eb06d8eb"
+  },
+  {
+    "id": "E0003",
+    "kind": "dns",
+    "source": "dns",
+    "target": "osintmap-dda7a64e4ac1.example.com A/AAAA/CNAME",
+    "fetched_at": "2026-11-02T20:04:05.190953181Z",
+    "status": "nxdomain",
+    "bytes": 58,
+    "sha256": "1edf69fa26068e5878d049ee052f9bc55c7aadbfb5a365d5b58fad5a0cde65df"
+  },
+  {
+    "id": "E0004",
+    "kind": "http",
+    "source": "rdap",
+    "target": "http://127.0.0.1:43045/rdap/example.com",
+    "fetched_at": "2026-11-02T20:04:05.190983533Z",
+    "status": "200",
+    "bytes": 437,
+    "sha256": "30976e1d979922df4f504750813a856e1cf92ec96978c7805176c12369a3b7ba"
+  },
+  {
+    "id": "E0005",
+    "kind": "dns",
+    "source": "dns",
+    "target": "api.example.com A/AAAA/CNAME",
+    "fetched_at": "2026-11-02T20:04:05.191043009Z",
+    "status": "ok",
+    "bytes": 59,
+    "sha256": "490215669fd67f0a383fe9f9f3bde880bfd5d7b9ec4e4d5f38cb61e3958ae2b1"
+  },
+  {
+    "id": "E0006",
+    "kind": "dns",
+    "source": "dns",
+    "target": "blog.example.com A/AAAA/CNAME",
+    "fetched_at": "2026-11-02T20:04:05.19105135Z",
+    "status": "ok",
+    "bytes": 72,
+    "sha256": "60c7f6736eca3489c0b8e4300dc307ff6d555b8732580c43199f4e9fa2347162"
+  },
+  {
+    "id": "E0007",
+    "kind": "dns",
+    "source": "dns",
+    "target": "dev-portal.example.com A/AAAA/CNAME",
+    "fetched_at": "2026-11-02T20:04:05.191055889Z",
+    "status": "ok",
+    "bytes": 53,
+    "sha256": "4959b5308d430a598c0ff4ad8d9c28ae07d057d9c8c603f473e836e164b672ba"
+  },
+  {
+    "id": "E0008",
+    "kind": "dns",
+    "source": "dns",
+    "target": "example.com A/AAAA/CNAME",
+    "fetched_at": "2026-11-02T20:04:05.191060499Z",
+    "status": "ok",
+    "bytes": 42,
+    "sha256": "43ecc6d922f425e68bf24219380dec346a99b01f69fedb9583ef5e478be816cf"
+  },
+  {
+    "id": "E0009",
+    "kind": "dns",
+    "source": "dns",
+    "target": "mail.example.com A/AAAA/CNAME",
+    "fetched_at": "2026-11-02T20:04:05.191067196Z",
+    "status": "ok",
+    "bytes": 47,
+    "sha256": "7fbed33cc7144f7e9535904d5ddacdc5ef363abf14256049b82e2fe2dd687036"
+  },
+  {
+    "id": "E0010",
+    "kind": "dns",
+    "source": "dns",
+    "target": "shop.example.com A/AAAA/CNAME",
+    "fetched_at": "2026-11-02T20:04:05.191072733Z",
+    "status": "nxdomain",
+    "bytes": 41,
+    "sha256": "f674f78acde2f7d52ee5fedc1eb91e92d0ff21770bc71ffd907e526f160b1d52"
+  },
+  {
+    "id": "E0011",
+    "kind": "dns",
+    "source": "dns",
+    "target": "staging.example.com A/AAAA/CNAME",
+    "fetched_at": "2026-11-02T20:04:05.191078102Z",
+    "status": "ok",
+    "bytes": 51,
+    "sha256": "1b5da5d5f041d6e0985dd8649d2fda8a5c88e1b91898ec5632935389b1fae14e"
+  },
+  {
+    "id": "E0012",
+    "kind": "dns",
+    "source": "dns",
+    "target": "vpn.example.com A/AAAA/CNAME",
+    "fetched_at": "2026-11-02T20:04:05.191086639Z",
+    "status": "ok",
+    "bytes": 47,
+    "sha256": "e75761099ed918ab8bce7a5649dd576606e4bdf83768b3087fe4f8d90be3e397"
+  },
+  {
+    "id": "E0013",
+    "kind": "dns",
+    "source": "dns",
+    "target": "www.example.com A/AAAA/CNAME",
+    "fetched_at": "2026-11-02T20:04:05.191090422Z",
+    "status": "ok",
+    "bytes": 46,
+    "sha256": "1f1d34ad0e8a98e1030df8111dbdfbc5dfd9d1790e763ed36838c9a36eac5448"
+  },
+  {
+    "id": "E0014",
+    "kind": "dns",
+    "source": "dns",
+    "target": "3xample.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.191871511Z",
+    "status": "unregistered",
+    "bytes": 28,
+    "sha256": "c457ac9b7023c7fe2a971e1053d139032c31c5bfbc8598b2e2d3179b071388c5"
+  },
+  {
+    "id": "E0015",
+    "kind": "dns",
+    "source": "dns",
+    "target": "eaxmple.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.191919621Z",
+    "status": "unregistered",
+    "bytes": 28,
+    "sha256": "cacd67b2ddca4b6bd0c6be4b248f4ca09878a5a62786d4310d9ed0d946864649"
+  },
+  {
+    "id": "E0016",
+    "kind": "dns",
+    "source": "dns",
+    "target": "eample.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.19192515Z",
+    "status": "unregistered",
+    "bytes": 27,
+    "sha256": "2a31de7bd99cbcac3f9dbf6d11db5d2721ca21d2077c42a460795b53b05345be"
+  },
+  {
+    "id": "E0017",
+    "kind": "dns",
+    "source": "dns",
+    "target": "4xample.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.191931402Z",
+    "status": "unregistered",
+    "bytes": 28,
+    "sha256": "39d3b9ac04879f6acf628a102c54e89432d47e8eb0945732048416de8f138a0f"
+  },
+  {
+    "id": "E0018",
+    "kind": "dns",
+    "source": "dns",
+    "target": "eexample.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.191939399Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "ae75fbd0b219d31bb5754e580494281085e1e4e490bb76dee847f33232c340ba"
+  },
+  {
+    "id": "E0019",
+    "kind": "dns",
+    "source": "dns",
+    "target": "e-xample.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.191944433Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "d7eccd2495c0641d74048907228f7a6599728edfd7c01f753f6efc226e2df1f0"
+  },
+  {
+    "id": "E0020",
+    "kind": "dns",
+    "source": "dns",
+    "target": "example.ai NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.191950587Z",
+    "status": "unregistered",
+    "bytes": 27,
+    "sha256": "a990e433a10c97be06a266407273d6e805e0679a3ce100bad022b9ec2547ce63"
+  },
+  {
+    "id": "E0021",
+    "kind": "dns",
+    "source": "dns",
+    "target": "account-example.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.191955359Z",
+    "status": "unregistered",
+    "bytes": 36,
+    "sha256": "861d6307a1c6189b49dacc194f5437e0f78079307541514dde8204f60734f4a1"
+  },
+  {
+    "id": "E0022",
+    "kind": "dns",
+    "source": "dns",
+    "target": "axample.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.191958963Z",
+    "status": "unregistered",
+    "bytes": 28,
+    "sha256": "49b78d242d2c39ccc7ab619eb7f11a4d7e873cf754506ad86e7a15515433416f"
+  },
+  {
+    "id": "E0023",
+    "kind": "dns",
+    "source": "dns",
+    "target": "3example.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.191965439Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "edc65d6af450ff4ecc6f2134172a4ed44f66d4e62c0b1db86e9db56c2fb4c7a8"
+  },
+  {
+    "id": "E0024",
+    "kind": "dns",
+    "source": "dns",
+    "target": "example0.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.191969043Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "8835a0e4bbf3be8bd08b461d5ff1b5c5087165495fcc7c16c6fe52f5dfc90f5a"
+  },
+  {
+    "id": "E0025",
+    "kind": "dns",
+    "source": "dns",
+    "target": "e8ample.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.191978312Z",
+    "status": "unregistered",
+    "bytes": 28,
+    "sha256": "884b5508cfed15e0de25d8c8638bc970be84cb6d792026bf84cdaf416eaae1af"
+  },
+  {
+    "id": "E0026",
+    "kind": "dns",
+    "source": "dns",
+    "target": "e.xample.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.191982494Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "a5aefddc4628795ed8639738dbb4176dc9504accf029e7738527043b4447fed2"
+  },
+  {
+    "id": "E0027",
+    "kind": "dns",
+    "source": "dns",
+    "target": "ex4mple.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.191987068Z",
+    "status": "unregistered",
+    "bytes": 28,
+    "sha256": "19a975b8fc2db38875da7b2827a303710150a840abdd2e1f4ad2c90fbcc98ab7"
+  },
+  {
+    "id": "E0028",
+    "kind": "dns",
+    "source": "dns",
+    "target": "examlpe.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.191991639Z",
+    "status": "unregistered",
+    "bytes": 28,
+    "sha256": "994cb2b65f51d79b2e22bc7ffcb2bd04be10d18555d0119af24514520be4eefd"
+  },
+  {
+    "id": "E0029",
+    "kind": "dns",
+    "source": "dns",
+    "target": "examle.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.191998409Z",
+    "status": "unregistered",
+    "bytes": 27,
+    "sha256": "00689e49e5528a0cde86aa9c3b5ab7baef1dd3d40129534646d969533f70c0ee"
+  },
+  {
+    "id": "E0030",
+    "kind": "dns",
+    "source": "dns",
+    "target": "dxample.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.19200228Z",
+    "status": "unregistered",
+    "bytes": 28,
+    "sha256": "aedb04aae5cb51d037d96dbdbfd5bb139e14e45e6433b40a843fac7981a34f6a"
+  },
+  {
+    "id": "E0031",
+    "kind": "dns",
+    "source": "dns",
+    "target": "exaample.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192008593Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "db97081deea905162eb6bcb9cd7e10e4bd1f17e7fd04f595ef943fc7c0961f1d"
+  },
+  {
+    "id": "E0032",
+    "kind": "dns",
+    "source": "dns",
+    "target": "ex-ample.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192016157Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "ceac8275fc536943eb37f106026e2599489be740b7e63dbd97a25f0906cd1ae8"
+  },
+  {
+    "id": "E0033",
+    "kind": "dns",
+    "source": "dns",
+    "target": "example.app NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192025083Z",
+    "status": "unregistered",
+    "bytes": 28,
+    "sha256": "e2890f7d27d3ab45694e948b733a20bcd37b80015b1d3b358aef423f054b76e5"
+  },
+  {
+    "id": "E0034",
+    "kind": "dns",
+    "source": "dns",
+    "target": "admin-example.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192031843Z",
+    "status": "unregistered",
+    "bytes": 34,
+    "sha256": "b02d01954d89966d07137c8c6bdb1bee4beafb1371f60a809fda217f50edd7c9"
+  },
+  {
+    "id": "E0035",
+    "kind": "dns",
+    "source": "dns",
+    "target": "exampla.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192035993Z",
+    "status": "unregistered",
+    "bytes": 28,
+    "sha256": "ccf65b8ece1f2ca9b15deb99103f21f6b93bb664f8c6e710f958600dcf6e426a"
+  },
+  {
+    "id": "E0036",
+    "kind": "dns",
+    "source": "dns",
+    "target": "4example.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192039796Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "f5eeee2f597be861f3ac727a23b74bb54848a0b3d68f1de7e0ebba39d7a1f800"
+  },
+  {
+    "id": "E0037",
+    "kind": "dns",
+    "source": "dns",
+    "target": "example1.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192051348Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "9f1c84505d7644fe615a912944207bf6abf278d364b9b200ac9133ed572b1188"
+  },
+  {
+    "id": "E0038",
+    "kind": "dns",
+    "source": "dns",
+    "target": "ehample.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192055018Z",
+    "status": "unregistered",
+    "bytes": 28,
+    "sha256": "e11e16fbe7b110fe8a270cf40e4909441da682a93bdc5e8ccc7d7a6763850254"
+  },
+  {
+    "id": "E0039",
+    "kind": "dns",
+    "source": "dns",
+    "target": "ex.ample.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192059179Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "484d3744b232db488a5bd8730eac04a2373742c22ab8a66de850c19b547fd6e7"
+  },
+  {
+    "id": "E0040",
+    "kind": "dns",
+    "source": "dns",
+    "target": "examp1e.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192069125Z",
+    "status": "registered",
+    "bytes": 61,
+    "sha256": "37d3250d334bb39f03acb4e687684fbc12ae6092745f9966d30c88049e81e8c8"
+  },
+  {
+    "id": "E0041",
+    "kind": "dns",
+    "source": "dns",
+    "target": "exampel.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192120608Z",
+    "status": "unregistered",
+    "bytes": 28,
+    "sha256": "361507708b2e72be8212027b527a96b78188544f4660648cedd2044170b45c30"
+  },
+  {
+    "id": "E0042",
+    "kind": "dns",
+    "source": "dns",
+    "target": "exampe.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192131733Z",
+    "status": "unregistered",
+    "bytes": 27,
+    "sha256": "467ed5ca41d7d6714d2c15a0cb15283c454b032c5275aff0afd4ef1a3d5bf8d3"
+  },
+  {
+    "id": "E0043",
+    "kind": "dns",
+    "source": "dns",
+    "target": "ecample.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192136787Z",
+    "status": "unregistered",
+    "bytes": 28,
+    "sha256": "b033898c6494d3d6fcb74af8110ed76520b1a2ccde5b09b17e52b0f456d7e0c0"
+  },
+  {
+    "id": "E0044",
+    "kind": "dns",
+    "source": "dns",
+    "target": "exammple.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192140917Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "3d70624bab0cd169adb7c12b6a26f245ddee84fc93216ab3d774027aedd70116"
+  },
+  {
+    "id": "E0045",
+    "kind": "dns",
+    "source": "dns",
+    "target": "exa-mple.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192147069Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "40bd8f51077d0b904fbc5de8d30f28d2c9e6ef78a4f8527952e009b7958fc5ec"
+  },
+  {
+    "id": "E0046",
+    "kind": "dns",
+    "source": "dns",
+    "target": "example.biz NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192151008Z",
+    "status": "unregistered",
+    "bytes": 28,
+    "sha256": "e038467538218d2498c5595221f823cdfa725a1532cf07b0fd10b69bacb6d7b0"
+  },
+  {
+    "id": "E0047",
+    "kind": "dns",
+    "source": "dns",
+    "target": "app-example.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192156976Z",
+    "status": "unregistered",
+    "bytes": 32,
+    "sha256": "66d4385a0270d7dbcfb5431bcc87e45168e2c61c3c90cfb906922a425e4a147a"
+  },
+  {
+    "id": "E0048",
+    "kind": "dns",
+    "source": "dns",
+    "target": "exampli.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192166041Z",
+    "status": "unregistered",
+    "bytes": 28,
+    "sha256": "3acd1c54b6c5d759bf208c817c5877aa696169feae665e2bce31746b5d54d0ee"
+  },
+  {
+    "id": "E0049",
+    "kind": "dns",
+    "source": "dns",
+    "target": "dexample.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192170362Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "33a1a08ee7bf552e47dcdb91177d6533b0a0d8eefe3991f7d2110df5779ace83"
+  },
+  {
+    "id": "E0050",
+    "kind": "dns",
+    "source": "dns",
+    "target": "example2.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192174113Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "e282555520e182d5d2c0f66f4b4a54eefc14db89b12e7fb7a040745547cda656"
+  },
+  {
+    "id": "E0051",
+    "kind": "dns",
+    "source": "dns",
+    "target": "epample.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192180438Z",
+    "status": "unregistered",
+    "bytes": 28,
+    "sha256": "cd46c80fb2e0436e68c8ffec5135083694a01837f276eed0515849e7ad70d2c2"
+  },
+  {
+    "id": "E0052",
+    "kind": "dns",
+    "source": "dns",
+    "target": "exa.mple.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192187704Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "e45f9143c42de0aaf62dafac713e9f20919c0b99da3519348f337012ad0b891f"
+  },
+  {
+    "id": "E0053",
+    "kind": "dns",
+    "source": "dns",
+    "target": "exampie.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192191984Z",
+    "status": "unregistered",
+    "bytes": 28,
+    "sha256": "732a53c27871e2ad6835cf3cbb21e366f8f1d5bdfb9ecf0fcc7eea300575ddab"
+  },
+  {
+    "id": "E0054",
+    "kind": "dns",
+    "source": "dns",
+    "target": "exapmle.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192195633Z",
+    "status": "unregistered",
+    "bytes": 28,
+    "sha256": "fa06100866d1756470da6c7524a2b4896882452d2bfc39638117f12f452956cf"
+  },
+  {
+    "id": "E0055",
+    "kind": "dns",
+    "source": "dns",
+    "target": "exampl.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192201451Z",
+    "status": "unregistered",
+    "bytes": 27,
+    "sha256": "dd14e6035893d4af6f80cb6290e2514610f7ed6a9602fbc102a2328555368501"
+  },
+  {
+    "id": "E0056",
+    "kind": "dns",
+    "source": "dns",
+    "target": "edample.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192211155Z",
+    "status": "unregistered",
+    "bytes": 28,
+    "sha256": "cd8a4c86fdcb98df1c55999edb7d1c63ab17d8b6b60c287806b82441488eb84c"
+  },
+  {
+    "id": "E0057",
+    "kind": "dns",
+    "source": "dns",
+    "target": "examplee.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192215775Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "3078e47dcd1b5dbd14281b85c6917a2f7d41c1353f447b4d9332bad0f3c9cefe"
+  },
+  {
+    "id": "E0058",
+    "kind": "dns",
+    "source": "dns",
+    "target": "exam-ple.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192232101Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "1193f5cc3d018c53504a5366e9fe2f6a472ab110dc30f7cc40a9aa421a5cee28"
+  },
+  {
+    "id": "E0059",
+    "kind": "dns",
+    "source": "dns",
+    "target": "example.cc NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.19223692Z",
+    "status": "unregistered",
+    "bytes": 27,
+    "sha256": "2a0d68ac6f61727ba52c8b56d6e0ad58cd5979d8f39b30c9b3dc2db339962b20"
+  },
+  {
+    "id": "E0060",
+    "kind": "dns",
+    "source": "dns",
+    "target": "auth-example.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192241091Z",
+    "status": "unregistered",
+    "bytes": 33,
+    "sha256": "d8868d9bed4ec0d78445be925c439f63800fe7a1d70d20bf46a55eaac9baab67"
+  },
+  {
+    "id": "E0061",
+    "kind": "dns",
+    "source": "dns",
+    "target": "examplo.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192245149Z",
+    "status": "unregistered",
+    "bytes": 28,
+    "sha256": "a912d6959b7ff4b1d8492c5c11c9ac953d1c17fb4d5dbfe0155c1fea45fc5d04"
+  },
+  {
+    "id": "E0062",
+    "kind": "dns",
+    "source": "dns",
+    "target": "e3xample.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192250959Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "096f5f3742778b7e80b9e098cc2478e0e4f17be9e2ce4dc59e895517e3312ba4"
+  },
+  {
+    "id": "E0063",
+    "kind": "dns",
+    "source": "dns",
+    "target": "example5.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192256657Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "8e2c05b45477e28b0fe188dc25ae74ce564646ccfe60f3f7b156f7cca86268fc"
+  },
+  {
+    "id": "E0064",
+    "kind": "dns",
+    "source": "dns",
+    "target": "exa-ple.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192260314Z",
+    "status": "unregistered",
+    "bytes": 28,
+    "sha256": "7bdcaf6611d6ea1e79d31cdc9723c0b1347d375b51aeeb4eccca7433225de596"
+  },
+  {
+    "id": "E0065",
+    "kind": "dns",
+    "source": "dns",
+    "target": "exam.ple.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192267154Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "6092a383be008f32a9cc66b5099e2bad353d8547aad3963804d7aa42329478a9"
+  },
+  {
+    "id": "E0066",
+    "kind": "dns",
+    "source": "dns",
+    "target": "exampl3.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192273551Z",
+    "status": "registered",
+    "bytes": 83,
+    "sha256": "668657f5c6ed8b482bbd9fb6de19b3cc99f741d9728804438ee461cb92f23588"
+  },
+  {
+    "id": "E0067",
+    "kind": "dns",
+    "source": "dns",
+    "target": "exmaple.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192284575Z",
+    "status": "unregistered",
+    "bytes": 28,
+    "sha256": "60cc5444c766afc57f5a64b20f403fa5d3960efdc16a13abaa76d760d3d667ac"
+  },
+  {
+    "id": "E0068",
+    "kind": "dns",
+    "source": "dns",
+    "target": "exaple.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192290446Z",
+    "status": "unregistered",
+    "bytes": 27,
+    "sha256": "a57a3d7c3303549c4aeeb601ad4e34aaeb7750e4ff4629ad6d2c3b81b07bd408"
+  },
+  {
+    "id": "E0069",
+    "kind": "dns",
+    "source": "dns",
+    "target": "esample.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.19229458Z",
+    "status": "unregistered",
+    "bytes": 28,
+    "sha256": "87637b24830a6ada59d27a75d4e4aff06079dc45bd1049c2a7ce124f025efdb4"
+  },
+  {
+    "id": "E0070",
+    "kind": "dns",
+    "source": "dns",
+    "target": "examplle.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192302383Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "26ba68e1e9ce82ac4eca25f0380ed6f38f142ee36b0ffa3617f0945827b03b27"
+  },
+  {
+    "id": "E0071",
+    "kind": "dns",
+    "source": "dns",
+    "target": "examp-le.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192306535Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "10677f68759ba95dd7fa93900da2a79f2ee68b56ea466291241e46e20efebbf2"
+  },
+  {
+    "id": "E0072",
+    "kind": "dns",
+    "source": "dns",
+    "target": "example.cloud NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192313786Z",
+    "status": "unregistered",
+    "bytes": 30,
+    "sha256": "e1f16e3647100a0a5d58ea0b7858bec45dc59a9d81430cd59026629457ba7dbf"
+  },
+  {
+    "id": "E0073",
+    "kind": "dns",
+    "source": "dns",
+    "target": "billing-example.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192329422Z",
+    "status": "unregistered",
+    "bytes": 36,
+    "sha256": "91b6ba0fdb1087555c962b32f6881e33f56ce018925d395bea6b95d412d1f50e"
+  },
+  {
+    "id": "E0074",
+    "kind": "dns",
+    "source": "dns",
+    "target": "examplu.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192335481Z",
+    "status": "unregistered",
+    "bytes": 28,
+    "sha256": "468d374a988814b8b2bb32215368e0c914a81bca79d2fbd594767919256d34a2"
+  },
+  {
+    "id": "E0075",
+    "kind": "dns",
+    "source": "dns",
+    "target": "e4xample.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192339651Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "7cd20bb6f0f0a66919c14a5c485fcc33cc8224d8c002e4b0b5c3a773cdf252cb"
+  },
+  {
+    "id": "E0076",
+    "kind": "dns",
+    "source": "dns",
+    "target": "example6.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192347403Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "82f6dd6a041f35a90845889ee52c826d9dd751c4aaab04bac3e8c9c7112be99f"
+  },
+  {
+    "id": "E0077",
+    "kind": "dns",
+    "source": "dns",
+    "target": "exaeple.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.19235186Z",
+    "status": "unregistered",
+    "bytes": 28,
+    "sha256": "e7979fb4455f238b48d415aa657b3a0dfc2f5abe94ff83197a1cfca9de2df0aa"
+  },
+  {
+    "id": "E0078",
+    "kind": "dns",
+    "source": "dns",
+    "target": "examp.le.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192356974Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "6d3f025989a2d10adccd4f2836e29c69b62f38845914514eaa04003de687f2e8"
+  },
+  {
+    "id": "E0079",
+    "kind": "dns",
+    "source": "dns",
+    "target": "xn--exampl-8of.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192402717Z",
+    "status": "unregistered",
+    "bytes": 35,
+    "sha256": "3638effddfcadabea3bdef20e9fec5a005de674d36a7b6d97ab7cb02ac95c74b"
+  },
+  {
+    "id": "E0080",
+    "kind": "dns",
+    "source": "dns",
+    "target": "xeample.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192417632Z",
+    "status": "unregistered",
+    "bytes": 28,
+    "sha256": "0f19cbf0bb5bb45f1562ebb2c55c679557612b4d63f7ae686060800766a829fe"
+  },
+  {
+    "id": "E0081",
+    "kind": "dns",
+    "source": "dns",
+    "target": "exmple.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192424654Z",
+    "status": "registered",
+    "bytes": 82,
+    "sha256": "b4e84651cf5cc47fe561d996c89d5613cd25998dfc63f40bdeb338e86625f403"
+  },
+  {
+    "id": "E0082",
+    "kind": "dns",
+    "source": "dns",
+    "target": "exajple.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192431631Z",
+    "status": "unregistered",
+    "bytes": 28,
+    "sha256": "a3d9d0b5eb8f4af0c03cb70e67e944c60ccbc7175d3ed1a9789f917e93242073"
+  },
+  {
+    "id": "E0083",
+    "kind": "dns",
+    "source": "dns",
+    "target": "exampple.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192436363Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "d7f7ff39cb3cb443579fd4502919f09fb41fbd40331429fb2b3c64e70fb8db8b"
+  },
+  {
+    "id": "E0084",
+    "kind": "dns",
+    "source": "dns",
+    "target": "exampl-e.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192470087Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "e00c290ab2afc6c8b6182136e7f9f9501570f948e86fe97408322cf465ca69d5"
+  },
+  {
+    "id": "E0085",
+    "kind": "dns",
+    "source": "dns",
+    "target": "example.club NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192477041Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "30827aadcd6339d2709e690f2b5d736f2df3cb34fd963a207bc258641571458b"
+  },
+  {
+    "id": "E0086",
+    "kind": "dns",
+    "source": "dns",
+    "target": "example-account.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192481636Z",
+    "status": "unregistered",
+    "bytes": 36,
+    "sha256": "b09637154b88efd3b2d23ff71607b859587d4015df6e4dc61a6ca2dc83fa78b7"
+  },
+  {
+    "id": "E0087",
+    "kind": "dns",
+    "source": "dns",
+    "target": "exemple.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192486051Z",
+    "status": "unregistered",
+    "bytes": 28,
+    "sha256": "479242fcd32c31e76657e3ca815c6e9aa5fc359e7f744594df4ed199fa5b9e7e"
+  },
+  {
+    "id": "E0088",
+    "kind": "dns",
+    "source": "dns",
+    "target": "ecxample.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.19248979Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "2453f43153cc7e42546c642eec39e3f77fc8311c3758737d4afd3c292cc728ac"
+  },
+  {
+    "id": "E0089",
+    "kind": "dns",
+    "source": "dns",
+    "target": "example7.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192496222Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "4fff8ddc32e0a61e6bf4d3de407b1acd7940887f5a629417f8aa1a353cb8a2a4"
+  },
+  {
+    "id": "E0090",
+    "kind": "dns",
+    "source": "dns",
+    "target": "exaiple.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192499838Z",
+    "status": "unregistered",
+    "bytes": 28,
+    "sha256": "ce6b5494c929f2ab84d0e8c104dc53f59dd753f66a9546a12f94996d91e75c94"
+  },
+  {
+    "id": "E0091",
+    "kind": "dns",
+    "source": "dns",
+    "target": "exampl.e.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192529582Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "b8bbbd43736683eff9662ff05db44745bfe710d6048e453e2c5ce38a4936133e"
+  },
+  {
+    "id": "E0092",
+    "kind": "dns",
+    "source": "dns",
+    "target": "xn--exampe-0kg.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192539634Z",
+    "status": "unregistered",
+    "bytes": 35,
+    "sha256": "8802a14f7013f18c9b51ca62640c47d872c4f635b8236bd820a88b510c437416"
+  },
+  {
+    "id": "E0093",
+    "kind": "dns",
+    "source": "dns",
+    "target": "xample.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192545029Z",
+    "status": "unregistered",
+    "bytes": 27,
+    "sha256": "9930d59efa5f3009c85210d419a831d145499a20db9536f13573604b1f14fe15"
+  },
+  {
+    "id": "E0094",
+    "kind": "dns",
+    "source": "dns",
+    "target": "exakple.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192549146Z",
+    "status": "unregistered",
+    "bytes": 28,
+    "sha256": "b884ab6b2aa75d5b73bc8079080aac893c402ac52eb9095a63b63f32222e9783"
+  },
+  {
+    "id": "E0095",
+    "kind": "dns",
+    "source": "dns",
+    "target": "exxample.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.19255744Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "ac9c288d31fd3eaa239742fcedaa2867400f1e4b29d8f13c7d22a05ef2249a94"
+  },
+  {
+    "id": "E0096",
+    "kind": "dns",
+    "source": "dns",
+    "target": "example.cn NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192561347Z",
+    "status": "unregistered",
+    "bytes": 27,
+    "sha256": "b7555a8cbce462b927e194fe5611bc23b9c4d6f422d1e1ee89658c7d477c05fd"
+  },
+  {
+    "id": "E0097",
+    "kind": "dns",
+    "source": "dns",
+    "target": "example-admin.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192567276Z",
+    "status": "unregistered",
+    "bytes": 34,
+    "sha256": "3138e221708ae6ef43d5db36fb3bd8bd862a1e6ac41b69d79d2ac1445d788089"
+  },
+  {
+    "id": "E0098",
+    "kind": "dns",
+    "source": "dns",
+    "target": "eximple.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192570883Z",
+    "status": "unregistered",
+    "bytes": 28,
+    "sha256": "21e7420836423566d06f1341cebd747a199c3219d11a5544a731033a923557ac"
+  },
+  {
+    "id": "E0099",
+    "kind": "dns",
+    "source": "dns",
+    "target": "edxample.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192579046Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "c7dd9f2d909b8c074678b80a3c07e49734b5d7669e6bb0088679dd0dc690b5ff"
+  },
+  {
+    "id": "E0100",
+    "kind": "dns",
+    "source": "dns",
+    "target": "example8.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192584315Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "8f214a1ac979e61f04c884c5570f16d14747173e00cea772300b7ba4f7cfa7e9"
+  },
+  {
+    "id": "E0101",
+    "kind": "dns",
+    "source": "dns",
+    "target": "exalple.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192590994Z",
+    "status": "unregistered",
+    "bytes": 28,
+    "sha256": "ae991309ccf89649391b7e280aa2eb1678d655b5cf3491f6bb7b7972fffe89ad"
+  },
+  {
+    "id": "E0102",
+    "kind": "dns",
+    "source": "dns",
+    "target": "xn--examle-erf.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192594664Z",
+    "status": "unregistered",
+    "bytes": 35,
+    "sha256": "3b20b8ceec1ae2b4542b99baa42b7387ce04b5fe5e6e5b00e6ecff601c9e99cd"
+  },
+  {
+    "id": "E0103",
+    "kind": "dns",
+    "source": "dns",
+    "target": "exam0le.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192599012Z",
+    "status": "unregistered",
+    "bytes": 28,
+    "sha256": "c50d4618cf27f1e6392ed5b25658a6d2157ab2f870f1151ff8b69faa89d611ee"
+  },
+  {
+    "id": "E0104",
+    "kind": "dns",
+    "source": "dns",
+    "target": "example.co NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192606754Z",
+    "status": "unregistered",
+    "bytes": 27,
+    "sha256": "c2ef43b322692e2fcb3f5b4c250296162d700f52daa7e852c7a8e4c115e71a6d"
+  },
+  {
+    "id": "E0105",
+    "kind": "dns",
+    "source": "dns",
+    "target": "example-app.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192610946Z",
+    "status": "unregistered",
+    "bytes": 32,
+    "sha256": "16f657c2d20a4626770c45e4687981a6c821ac8c9320ae0c31bd6777ade09f55"
+  },
+  {
+    "id": "E0106",
+    "kind": "dns",
+    "source": "dns",
+    "target": "exomple.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192618571Z",
+    "status": "unregistered",
+    "bytes": 28,
+    "sha256": "22e0705a90231c1620721eb679eecf3b84409430f5c2340a48e75cd19e93edb6"
+  },
+  {
+    "id": "E0107",
+    "kind": "dns",
+    "source": "dns",
+    "target": "erxample.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192623033Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "c11422c9b40482215406e16e85c06e56cfe22b2fc2fdcfccfa4a605f492a1165"
+  },
+  {
+    "id": "E0108",
+    "kind": "dns",
+    "source": "dns",
+    "target": "example9.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192626859Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "663beb969e2d2829a4787e720b2cdeb7cc89bc0665bda8093148b28e4d47133f"
+  },
+  {
+    "id": "E0109",
+    "kind": "dns",
+    "source": "dns",
+    "target": "exampde.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192631047Z",
+    "status": "unregistered",
+    "bytes": 28,
+    "sha256": "af2d9f3cbe4e9d38eaf341d705aed7347956475f62fba0a0312475e3e9c3bd62"
+  },
+  {
+    "id": "E0110",
+    "kind": "dns",
+    "source": "dns",
+    "target": "exarnple.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.19263472Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "858e8d2336d32913cc40d037c5ff029cd6f020fdc86a5ae75d0f148a3b7cc580"
+  },
+  {
+    "id": "E0111",
+    "kind": "dns",
+    "source": "dns",
+    "target": "examlle.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192641389Z",
+    "status": "unregistered",
+    "bytes": 28,
+    "sha256": "e8d2a6263a81b0a1bcd77408b6e61c02ca64bed1df950b0adb6a008de81a9e9b"
+  },
+  {
+    "id": "E0112",
+    "kind": "dns",
+    "source": "dns",
+    "target": "example.co.in NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192647346Z",
+    "status": "unregistered",
+    "bytes": 30,
+    "sha256": "bd5be05a15b3ded038c8830d1a37cef9f7dd25d893da99aa3e3ecfaf8815fbb0"
+  },
+  {
+    "id": "E0113",
+    "kind": "dns",
+    "source": "dns",
+    "target": "example-auth.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192651427Z",
+    "status": "unregistered",
+    "bytes": 33,
+    "sha256": "8203651e6fe919b592b4f40051a24133012e08c2b4a1900fc957de73fe48ea3b"
+  },
+  {
+    "id": "E0114",
+    "kind": "dns",
+    "source": "dns",
+    "target": "exumple.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192655182Z",
+    "status": "unregistered",
+    "bytes": 28,
+    "sha256": "3210c9154efbb8a1b46d9cd3f6e5111a34a6102cf4c3c442b2f498657dba1253"
+  },
+  {
+    "id": "E0115",
+    "kind": "dns",
+    "source": "dns",
+    "target": "esxample.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192658946Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "bcc608e4b4df31b5fa1c1c31e528e1973d263ff04fe6b99a2d2117ea39abe2e9"
+  },
+  {
+    "id": "E0116",
+    "kind": "dns",
+    "source": "dns",
+    "target": "examplea.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.19266233Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "d25de60b46f6d60f3f9f047c836dc3ac19521487a491ffdd3f565e18b34d668a"
+  },
+  {
+    "id": "E0117",
+    "kind": "dns",
+    "source": "dns",
+    "target": "examphe.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192668154Z",
+    "status": "unregistered",
+    "bytes": 28,
+    "sha256": "e2f203433f99092922fdaff37ae23c6db0adbcb52778af91074445258d59a3c6"
+  },
+  {
+    "id": "E0118",
+    "kind": "dns",
+    "source": "dns",
+    "target": "xn--exmple-4nf.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192671785Z",
+    "status": "unregistered",
+    "bytes": 35,
+    "sha256": "4ee910c61bd07b2d852c93217db426cc9730a4e35003eb91714ceb552484effa"
+  },
+  {
+    "id": "E0119",
+    "kind": "dns",
+    "source": "dns",
+    "target": "examole.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192678894Z",
+    "status": "unregistered",
+    "bytes": 28,
+    "sha256": "6893efe76d659201def6196da8eab8d45e7ef5e6a2d7f458ac8fcd53359f5cda"
+  },
+  {
+    "id": "E0120",
+    "kind": "dns",
+    "source": "dns",
+    "target": "example.co.uk NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192682508Z",
+    "status": "unregistered",
+    "bytes": 30,
+    "sha256": "20f75a0349e4775eed339d2f2d7f5ceeee88ed94a7a284fb8a51b797473e6d11"
+  },
+  {
+    "id": "E0121",
+    "kind": "dns",
+    "source": "dns",
+    "target": "example-billing.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192686498Z",
+    "status": "unregistered",
+    "bytes": 36,
+    "sha256": "3de8f4be25472661c6d1165cb1dfa7b6ccb1d5de3da71a05445749527e0741e7"
+  },
+  {
+    "id": "E0122",
+    "kind": "dns",
+    "source": "dns",
+    "target": "ixample.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192691836Z",
+    "status": "unregistered",
+    "bytes": 28,
+    "sha256": "729fab5e091c9e36fca6d24fceabe5ff94a33bb129805d449179965c774bac88"
+  },
+  {
+    "id": "E0123",
+    "kind": "dns",
+    "source": "dns",
+    "target": "ewxample.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192695888Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "956f0346b1089f06c8b1de388bf9be4ae720bd6e267abb9d63eb6bd7c599cd6d"
+  },
+  {
+    "id": "E0124",
+    "kind": "dns",
+    "source": "dns",
+    "target": "exampleb.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192699475Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "099a796f5bcdaa7763f151bd7f8cc231a2aa007ca1a6674bf8666b697d8c7368"
+  },
+  {
+    "id": "E0125",
+    "kind": "dns",
+    "source": "dns",
+    "target": "examplg.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.19270719Z",
+    "status": "unregistered",
+    "bytes": 28,
+    "sha256": "a411d5883d2c51fc1f8786b83278697160947132507fa0d48ea7aeece5b5d5e9"
+  },
+  {
+    "id": "E0126",
+    "kind": "dns",
+    "source": "dns",
+    "target": "xn--eample-bsf.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192711019Z",
+    "status": "unregistered",
+    "bytes": 35,
+    "sha256": "6dd50077cbc0a77cfa6eeb16f8717b18420fa9a9e2da55a09e092319d54f7a4b"
+  },
+  {
+    "id": "E0127",
+    "kind": "dns",
+    "source": "dns",
+    "target": "exampke.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192716514Z",
+    "status": "unregistered",
+    "bytes": 28,
+    "sha256": "03f2bdc0c5d07a0185dbef429cfb08d5aebc960770833afac0380569666beaa3"
+  },
+  {
+    "id": "E0128",
+    "kind": "dns",
+    "source": "dns",
+    "target": "example.dev NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192727988Z",
+    "status": "unregistered",
+    "bytes": 28,
+    "sha256": "215b5aefb510ba0a4de43911fd5c45be0b09524a89c874f7ecf3ffc2acc126d0"
+  },
+  {
+    "id": "E0129",
+    "kind": "dns",
+    "source": "dns",
+    "target": "example-helpdesk.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192739713Z",
+    "status": "unregistered",
+    "bytes": 37,
+    "sha256": "3d589fe64b2994bd9abe0d9a91fed82de5d97bd382949b94731f395ce506b53f"
+  },
+  {
+    "id": "E0130",
+    "kind": "dns",
+    "source": "dns",
+    "target": "oxample.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192743197Z",
+    "status": "unregistered",
+    "bytes": 28,
+    "sha256": "9946671b4d0acf936d2e4a22daf00d3b484bb1457a2b98033074ae458126f2c0"
+  },
+  {
+    "id": "E0131",
+    "kind": "dns",
+    "source": "dns",
+    "target": "exajmple.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192747181Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "77f8c073fd5b8095f191d02c78038b07e6154fe03e9e26b2d368b01b256639bb"
+  },
+  {
+    "id": "E0132",
+    "kind": "dns",
+    "source": "dns",
+    "target": "examplec.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192765123Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "16dbaad2febb81d13d53861190ca8c8cb3d95be63a33760739c17e7c7f9dc71d"
+  },
+  {
+    "id": "E0133",
+    "kind": "dns",
+    "source": "dns",
+    "target": "examplm.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192769392Z",
+    "status": "unregistered",
+    "bytes": 28,
+    "sha256": "ae9875e8918043f0822d568dec203cdb6de33e810d8b7b32df68974770cb61d0"
+  },
+  {
+    "id": "E0134",
+    "kind": "dns",
+    "source": "dns",
+    "target": "xn--xample-2of.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192774692Z",
+    "status": "unregistered",
+    "bytes": 35,
+    "sha256": "a1892f7ed22ccbd2d99934bc6b2445ccc37f8bf2a2b3b3fdc44a61ee669e3cec"
+  },
+  {
+    "id": "E0135",
+    "kind": "dns",
+    "source": "dns",
+    "target": "exampl4.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192785203Z",
+    "status": "unregistered",
+    "bytes": 28,
+    "sha256": "a97e65df3ebfc2dffcf428cbc67dc3b49ecf92f62a79b7b6583b107abb9b11fb"
+  },
+  {
+    "id": "E0136",
+    "kind": "dns",
+    "source": "dns",
+    "target": "example.eu NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192788856Z",
+    "status": "unregistered",
+    "bytes": 27,
+    "sha256": "b8cfbc916914553bba29e249c440174f09376e0b6bf78e32aa4033308a06fb3a"
+  },
+  {
+    "id": "E0137",
+    "kind": "dns",
+    "source": "dns",
+    "target": "example-login.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192792918Z",
+    "status": "unregistered",
+    "bytes": 34,
+    "sha256": "d5c589b3a1061bbdedf633a8daaef37d90a66423b97aef2791212f03e1dd60f4"
+  },
+  {
+    "id": "E0138",
+    "kind": "dns",
+    "source": "dns",
+    "target": "uxample.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192796365Z",
+    "status": "unregistered",
+    "bytes": 28,
+    "sha256": "4a369f96b81a7eda9db2d6401fcb8f88fc25900d6b66666236cd9937335b39ac"
+  },
+  {
+    "id": "E0139",
+    "kind": "dns",
+    "source": "dns",
+    "target": "exakmple.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192802271Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "16c68f1962073b81a34552197860ba89d5f5549a9f3abe271615528718181e9f"
+  },
+  {
+    "id": "E0140",
+    "kind": "dns",
+    "source": "dns",
+    "target": "examplef.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192805841Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "cf5e7907ed9db9f2210b75feff0371fb196ac8c1cc100af1ae36cadd4afb0b83"
+  },
+  {
+    "id": "E0141",
+    "kind": "dns",
+    "source": "dns",
+    "target": "exampme.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192809857Z",
+    "status": "unregistered",
+    "bytes": 28,
+    "sha256": "3cd5389398b00aef13531cc76aee6919b996a54b717d5ae6e4d62cbd54554a22"
+  },
+  {
+    "id": "E0142",
+    "kind": "dns",
+    "source": "dns",
+    "target": "exampld.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192813507Z",
+    "status": "unregistered",
+    "bytes": 28,
+    "sha256": "1e7fa6dc9a494349f863b3f2bd67a00c7bf0638d3826127e54766e246113131d"
+  },
+  {
+    "id": "E0143",
+    "kind": "dns",
+    "source": "dns",
+    "target": "example.in NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192819215Z",
+    "status": "unregistered",
+    "bytes": 27,
+    "sha256": "cded32a6af79ba44065205da051f5fa22c2e6599e493d39c5a6efb8058914561"
+  },
+  {
+    "id": "E0144",
+    "kind": "dns",
+    "source": "dns",
+    "target": "example-mail.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192823521Z",
+    "status": "unregistered",
+    "bytes": 33,
+    "sha256": "04bd4289c58a5dd269786edd00af7078ea722404ed09ea10864a073d0cf1d434"
+  },
+  {
+    "id": "E0145",
+    "kind": "dns",
+    "source": "dns",
+    "target": "exam0ple.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192840034Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "46cef6941103b322e9eb45310e7431e5324af27c65494605993b17d4c2509747"
+  },
+  {
+    "id": "E0146",
+    "kind": "dns",
+    "source": "dns",
+    "target": "exampleg.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.19284358Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "96cc563873fa0ec1bc792bf7c63ebf0062bcff1d3bf691ddf706597c8b535d89"
+  },
+  {
+    "id": "E0147",
+    "kind": "dns",
+    "source": "dns",
+    "target": "exampne.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192847375Z",
+    "status": "unregistered",
+    "bytes": 28,
+    "sha256": "c61fdcc21b54a54501569b90a2ed7936f9d1cba90bab41e463de9c15fa6c326e"
+  },
+  {
+    "id": "E0148",
+    "kind": "dns",
+    "source": "dns",
+    "target": "examplr.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192851004Z",
+    "status": "unregistered",
+    "bytes": 28,
+    "sha256": "068e291a75a2f92e3e6778c6f2d638d836c4ba744ccf9e2196039a46dc4d0507"
+  },
+  {
+    "id": "E0149",
+    "kind": "dns",
+    "source": "dns",
+    "target": "example.info NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192855076Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "fabac7c644557ba8254d6d62995df0464328f80d114a56199c1ee2414a0c91cc"
+  },
+  {
+    "id": "E0150",
+    "kind": "dns",
+    "source": "dns",
+    "target": "example-official.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192862313Z",
+    "status": "unregistered",
+    "bytes": 37,
+    "sha256": "099241fa80b153670248431725ac0e398622dbb199a8516233187f58aeab1d46"
+  },
+  {
+    "id": "E0151",
+    "kind": "dns",
+    "source": "dns",
+    "target": "examjple.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192866449Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "e7a5a25d4efcc256fc1fa4dda9efafe0e68e8a5b13c331b07f9a45338366d6fb"
+  },
+  {
+    "id": "E0152",
+    "kind": "dns",
+    "source": "dns",
+    "target": "exampleh.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192873366Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "8799d8f8ff47082d13dbb3e3c1cad31d56229b3c0476a0e5d26db4c0d5dc616b"
+  },
+  {
+    "id": "E0153",
+    "kind": "dns",
+    "source": "dns",
+    "target": "examqle.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192877384Z",
+    "status": "unregistered",
+    "bytes": 28,
+    "sha256": "fdc6d52b800dc9931677beea75d4025545bd2862b390c15024942bf3fdccfff3"
+  },
+  {
+    "id": "E0154",
+    "kind": "dns",
+    "source": "dns",
+    "target": "exampls.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192880861Z",
+    "status": "unregistered",
+    "bytes": 28,
+    "sha256": "3cbe1db03d0b3f287312e71d3bc02d9ceb1603e35f245bda4e9f554da2c5d36e"
+  },
+  {
+    "id": "E0155",
+    "kind": "dns",
+    "source": "dns",
+    "target": "example.io NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192886378Z",
+    "status": "unregistered",
+    "bytes": 27,
+    "sha256": "3d5fc247272e26505982daf4c64864992d56a5aa63d9d1fc9975945c93911b91"
+  },
+  {
+    "id": "E0156",
+    "kind": "dns",
+    "source": "dns",
+    "target": "example-online.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192890048Z",
+    "status": "unregistered",
+    "bytes": 35,
+    "sha256": "4b4018a80255998f1236d23f046d28210ded52680ecf96ebad7315a6343f41f9"
+  },
+  {
+    "id": "E0157",
+    "kind": "dns",
+    "source": "dns",
+    "target": "examkple.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192894112Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "edc2f2657e88bdc4cc2fd63724106dc0bdc2c5a926e9141d6735cf0bdb70633f"
+  },
+  {
+    "id": "E0158",
+    "kind": "dns",
+    "source": "dns",
+    "target": "examplei.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192901278Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "93a8fafeb2e6e9ea4a09787050a1577b320f4738428dd4731f279bb8c9d9912c"
+  },
+  {
+    "id": "E0159",
+    "kind": "dns",
+    "source": "dns",
+    "target": "examrle.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192910506Z",
+    "status": "unregistered",
+    "bytes": 28,
+    "sha256": "9ce0fee191237f8c28061b2b8e12c634469b534d5cb9a40645c15f0568f3b681"
+  },
+  {
+    "id": "E0160",
+    "kind": "dns",
+    "source": "dns",
+    "target": "examplw.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192914086Z",
+    "status": "unregistered",
+    "bytes": 28,
+    "sha256": "669c3db9421f2769a1b8535879daeaca3c810aad3f403779e2ba981853e3ae95"
+  },
+  {
+    "id": "E0161",
+    "kind": "dns",
+    "source": "dns",
+    "target": "example.live NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192925283Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "42fac13dbaddf637c034c7a6417c1ade126439d9ba7857e4c006d1816619c440"
+  },
+  {
+    "id": "E0162",
+    "kind": "dns",
+    "source": "dns",
+    "target": "example-pay.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192928936Z",
+    "status": "unregistered",
+    "bytes": 32,
+    "sha256": "36be7da3933a7ee1e32bb79ab033a95fa36016b7c9e3c5fa67d13c4bf20e0596"
+  },
+  {
+    "id": "E0163",
+    "kind": "dns",
+    "source": "dns",
+    "target": "examlple.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192934093Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "c23d1c786cab328d84eafbbac67ed4d56852474ce468a3a2e381da08f7ea6de8"
+  },
+  {
+    "id": "E0164",
+    "kind": "dns",
+    "source": "dns",
+    "target": "examplej.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192937785Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "e51258ca1fec3c9de92791181cc6f38ec34112ab1984afd3a955c508f334329d"
+  },
+  {
+    "id": "E0165",
+    "kind": "dns",
+    "source": "dns",
+    "target": "examtle.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192941673Z",
+    "status": "unregistered",
+    "bytes": 28,
+    "sha256": "6fe58f9459a2c728336dd1ebad4c2ab41c70f5e6a30f19b5289cdc6a0f101870"
+  },
+  {
+    "id": "E0166",
+    "kind": "dns",
+    "source": "dns",
+    "target": "exampoe.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192953494Z",
+    "status": "unregistered",
+    "bytes": 28,
+    "sha256": "46ba4bb25576523cfa51b960eb652caac77b2f1d5f8710ccc4e05de2bf93bd50"
+  },
+  {
+    "id": "E0167",
+    "kind": "dns",
+    "source": "dns",
+    "target": "example.me NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192957879Z",
+    "status": "unregistered",
+    "bytes": 27,
+    "sha256": "88bac9adeb6fda3f8950724847ddb8d040e94960e15e5a44496ada18bd64bb02"
+  },
+  {
+    "id": "E0168",
+    "kind": "dns",
+    "source": "dns",
+    "target": "example-portal.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192961373Z",
+    "status": "unregistered",
+    "bytes": 35,
+    "sha256": "ce15d2db52355d2d2710d12611e78a6577ad772d3b8fc5f82c1acb9ebd7ec643"
+  },
+  {
+    "id": "E0169",
+    "kind": "dns",
+    "source": "dns",
+    "target": "examnple.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192965327Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "54833bd68b8783b965387b16db980771589a3f195b0e6fe792c4b3ca9a06ba89"
+  },
+  {
+    "id": "E0170",
+    "kind": "dns",
+    "source": "dns",
+    "target": "examplek.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192968957Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "2be5dafa9b8aab4297f1a7fb3ea1a0f62aaec830fae080138a95e8161fc7f766"
+  },
+  {
+    "id": "E0171",
+    "kind": "dns",
+    "source": "dns",
+    "target": "examxle.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.19297333Z",
+    "status": "unregistered",
+    "bytes": 28,
+    "sha256": "ff94f64faae019e3699f8775112eac312ded3834234d6f67afd3e3a600e4157b"
+  },
+  {
+    "id": "E0172",
+    "kind": "dns",
+    "source": "dns",
+    "target": "examppe.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192979777Z",
+    "status": "unregistered",
+    "bytes": 28,
+    "sha256": "7e446123345e7fa2a6cab355e11b9add7db1e1774dccc4fc5cf940516caa52a1"
+  },
+  {
+    "id": "E0173",
+    "kind": "dns",
+    "source": "dns",
+    "target": "example.net NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192986945Z",
+    "status": "registered",
+    "bytes": 79,
+    "sha256": "9e9679409a145e6fa54e90ddc41d4f4e5d301f451decee95a40b99d68421b607"
+  },
+  {
+    "id": "E0174",
+    "kind": "dns",
+    "source": "dns",
+    "target": "example-secure.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.192991007Z",
+    "status": "unregistered",
+    "bytes": 35,
+    "sha256": "34a9df5815af827613921093d4ebcd00cd1c6012ab64bdb1c19eb845b13d9cae"
+  },
+  {
+    "id": "E0175",
+    "kind": "dns",
+    "source": "dns",
+    "target": "examople.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193002414Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "cc53c2f9ed0b167540b193fa14e198bd23ad12e6f886fe1a2983937c986e182b"
+  },
+  {
+    "id": "E0176",
+    "kind": "dns",
+    "source": "dns",
+    "target": "examplel.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193009877Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "8062f1f4159d4c16f06721734ea5f2be2a905d05e9bf46fa6d1397ae9d957a7c"
+  },
+  {
+    "id": "E0177",
+    "kind": "dns",
+    "source": "dns",
+    "target": "exaople.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193015511Z",
+    "status": "unregistered",
+    "bytes": 28,
+    "sha256": "c51245cda0ffa2caf5c99af738d67ed8ee36611c7b9d012f5c5e84c0de41305b"
+  },
+  {
+    "id": "E0178",
+    "kind": "dns",
+    "source": "dns",
+    "target": "exanple.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193019085Z",
+    "status": "unregistered",
+    "bytes": 28,
+    "sha256": "655f92d1f2b479ff1176dc980e7fec59f611fb508009d40b7926b3fc762d3173"
+  },
+  {
+    "id": "E0179",
+    "kind": "dns",
+    "source": "dns",
+    "target": "example.online NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.19302302Z",
+    "status": "unregistered",
+    "bytes": 31,
+    "sha256": "c24dd0a9d5a626457a3fbbf1db929ec79234dd98339b910670d5ac7595258269"
+  },
+  {
+    "id": "E0180",
+    "kind": "dns",
+    "source": "dns",
+    "target": "example-service.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193026608Z",
+    "status": "unregistered",
+    "bytes": 36,
+    "sha256": "2975050098da13615fbd3984b50928227afd7bbd66e0b2e48ab07ebfc792ccc5"
+  },
+  {
+    "id": "E0181",
+    "kind": "dns",
+    "source": "dns",
+    "target": "examp0le.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193030575Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "58c7302db99457ed73c0713e359387e837a670fbea1d2939b956675e4cce861b"
+  },
+  {
+    "id": "E0182",
+    "kind": "dns",
+    "source": "dns",
+    "target": "examplem.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193034234Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "23366559fdb9505a96bd81604480f801b4a8724a1978dd511c31fab19c8c7027"
+  },
+  {
+    "id": "E0183",
+    "kind": "dns",
+    "source": "dns",
+    "target": "excmple.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193040227Z",
+    "status": "unregistered",
+    "bytes": 28,
+    "sha256": "d5412c49dc4c524db72c41c073f74119d6a7928383608fbc7de6bd7ecfad477d"
+  },
+  {
+    "id": "E0184",
+    "kind": "dns",
+    "source": "dns",
+    "target": "exqmple.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193043897Z",
+    "status": "unregistered",
+    "bytes": 28,
+    "sha256": "8d550270921f3810aff32c105fef1c28759eea5a3d81d7dd1f48940c0aa8be68"
+  },
+  {
+    "id": "E0185",
+    "kind": "dns",
+    "source": "dns",
+    "target": "example.org NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193047867Z",
+    "status": "unregistered",
+    "bytes": 28,
+    "sha256": "ebf9b6af6dd9556464dc64f75ed6de3745241c68bc22abb56d092d3878a5d1cc"
+  },
+  {
+    "id": "E0186",
+    "kind": "dns",
+    "source": "dns",
+    "target": "example-signin.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193051322Z",
+    "status": "unregistered",
+    "bytes": 35,
+    "sha256": "ed1915949d5ffaca1131ca0bc05252561ca7d92fea72d7796dc892226c2cb0e7"
+  },
+  {
+    "id": "E0187",
+    "kind": "dns",
+    "source": "dns",
+    "target": "exampkle.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193055314Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "7b7b1402e1cdab946a45120bf76455a080b293d6c25fa74a5f825892e61ace84"
+  },
+  {
+    "id": "E0188",
+    "kind": "dns",
+    "source": "dns",
+    "target": "examplen.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193067853Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "cbbe04012ce9d41f1fefcb52952e2545390c458a8bb361db80e60dfbfa964164"
+  },
+  {
+    "id": "E0189",
+    "kind": "dns",
+    "source": "dns",
+    "target": "eyample.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193071899Z",
+    "status": "unregistered",
+    "bytes": 28,
+    "sha256": "706332bb0ef8fd865227bf15e169273f9c1943ff8d6b917b7ac04a8c65816378"
+  },
+  {
+    "id": "E0190",
+    "kind": "dns",
+    "source": "dns",
+    "target": "exsmple.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193077101Z",
+    "status": "unregistered",
+    "bytes": 28,
+    "sha256": "f85083d15e28ee7fd48ad83eb5f88ca123909d9f50e4a0758334ced4a915cfe2"
+  },
+  {
+    "id": "E0191",
+    "kind": "dns",
+    "source": "dns",
+    "target": "example.pro NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193082786Z",
+    "status": "unregistered",
+    "bytes": 28,
+    "sha256": "be767f53c3bf0f24bb933b486452a1b370298b934a0104c54c859ef7226a15bc"
+  },
+  {
+    "id": "E0192",
+    "kind": "dns",
+    "source": "dns",
+    "target": "example-sso.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193091038Z",
+    "status": "unregistered",
+    "bytes": 32,
+    "sha256": "3a958fc0573a6bcd96a45308921a5207f8d721b4f5125a54f8d31b9206a2f5fc"
+  },
+  {
+    "id": "E0193",
+    "kind": "dns",
+    "source": "dns",
+    "target": "exampl3e.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193097633Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "c7eb5ddf35b5221ee774034eccafbb116d5e9deb1ca875b30a02d4a2d72b0c39"
+  },
+  {
+    "id": "E0194",
+    "kind": "dns",
+    "source": "dns",
+    "target": "exampleo.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193103496Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "266f7ac270c49353a25688c9672c62379520fe8a74c3c66575d38b89c4b5787e"
+  },
+  {
+    "id": "E0195",
+    "kind": "dns",
+    "source": "dns",
+    "target": "gxample.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193107727Z",
+    "status": "unregistered",
+    "bytes": 28,
+    "sha256": "677f8803e1e642f63aa5ea0434729e0023c2dad4cc40bc6c952ae8e7c1200391"
+  },
+  {
+    "id": "E0196",
+    "kind": "dns",
+    "source": "dns",
+    "target": "exwmple.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193111369Z",
+    "status": "unregistered",
+    "bytes": 28,
+    "sha256": "e2ffb95a8f9e5405caee13968f4c3edaef27e27fcc91b38bbf47e7bd93fa019f"
+  },
+  {
+    "id": "E0197",
+    "kind": "dns",
+    "source": "dns",
+    "target": "example.ru NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193115396Z",
+    "status": "unregistered",
+    "bytes": 27,
+    "sha256": "a1915a9054833de618118d37db1f725f4c827d0feee247a553ec683522759bd0"
+  },
+  {
+    "id": "E0198",
+    "kind": "dns",
+    "source": "dns",
+    "target": "example-support.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193122701Z",
+    "status": "unregistered",
+    "bytes": 36,
+    "sha256": "eaa2e0e1e0ebe968408660d13359041e81ab5676a73fed5226357542de6617e1"
+  },
+  {
+    "id": "E0199",
+    "kind": "dns",
+    "source": "dns",
+    "target": "exampl4e.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193128306Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "3b4414bf054d791e0d953aa9afeb03871eee54ad8a94f36648ffa7c936346c11"
+  },
+  {
+    "id": "E0200",
+    "kind": "dns",
+    "source": "dns",
+    "target": "examplep.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193135789Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "63f0f566d99bb8c76e416a04e64c0b7c3d4740a879a5f6092c91323726f22b1e"
+  },
+  {
+    "id": "E0201",
+    "kind": "dns",
+    "source": "dns",
+    "target": "mxample.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193139799Z",
+    "status": "unregistered",
+    "bytes": 28,
+    "sha256": "2d9dc174bb254d640b374ecbb0a68c2a3dc4e1fa86020dd0b2c33469c266192d"
+  },
+  {
+    "id": "E0202",
+    "kind": "dns",
+    "source": "dns",
+    "target": "exzmple.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193143291Z",
+    "status": "unregistered",
+    "bytes": 28,
+    "sha256": "3ab68c26cfcdc0f45bc4c82af9e0fb7d02a8694087dc80bcb3d2e6f58e955b9b"
+  },
+  {
+    "id": "E0203",
+    "kind": "dns",
+    "source": "dns",
+    "target": "example.services NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193147405Z",
+    "status": "unregistered",
+    "bytes": 33,
+    "sha256": "ae13c80334aa68841a2f56e23fcde2bd7a4c15c95d4ead4ad60e1ce3d759d1d8"
+  },
+  {
+    "id": "E0204",
+    "kind": "dns",
+    "source": "dns",
+    "target": "example-update.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193155544Z",
+    "status": "unregistered",
+    "bytes": 35,
+    "sha256": "9bc045372b8588d7f6abc378f10db1eed5c8441eafa4c28409c73596bfc8e6c2"
+  },
+  {
+    "id": "E0205",
+    "kind": "dns",
+    "source": "dns",
+    "target": "examplde.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193161558Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "7848b6a778ab3147026db35e326895d16ea0c5a3317f40a3aeaf5fe1842c4ae2"
+  },
+  {
+    "id": "E0206",
+    "kind": "dns",
+    "source": "dns",
+    "target": "exampleq.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193165121Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "c24c3800add471f4233b315509606ec331def23bce20eb8facd8ed756b39ea26"
+  },
+  {
+    "id": "E0207",
+    "kind": "dns",
+    "source": "dns",
+    "target": "ezample.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193170849Z",
+    "status": "unregistered",
+    "bytes": 28,
+    "sha256": "ad5b4b34fc46472a8a7ce73490064dde9714f37dc85815c4f3e5c7637f80c77c"
+  },
+  {
+    "id": "E0208",
+    "kind": "dns",
+    "source": "dns",
+    "target": "example.shop NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193174341Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "86e6903683535e28c663d55d701aaabcc23b4efe6ecdabae4e470c1643a56b4a"
+  },
+  {
+    "id": "E0209",
+    "kind": "dns",
+    "source": "dns",
+    "target": "example-verify.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193178353Z",
+    "status": "unregistered",
+    "bytes": 35,
+    "sha256": "520d8d9bdf5d094d8fa45fa7f252ff74e17e743ec48a236c6e4dab7a98583f02"
+  },
+  {
+    "id": "E0210",
+    "kind": "dns",
+    "source": "dns",
+    "target": "example3.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193183434Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "7106139598596c4570740c0d97d89a25201b3ee716ed8c67912e8ec3fc9df37d"
+  },
+  {
+    "id": "E0211",
+    "kind": "dns",
+    "source": "dns",
+    "target": "examplet.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193187507Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "47a64b3d1b3a86af01f0d7de334ebca7947dbfa1377374cf29f125582cdaeebe"
+  },
+  {
+    "id": "E0212",
+    "kind": "dns",
+    "source": "dns",
+    "target": "rxample.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193191202Z",
+    "status": "unregistered",
+    "bytes": 28,
+    "sha256": "9ec5b65961e06564cdfc124a92217d82b31dabb1b7020af379648ea4e23fbde8"
+  },
+  {
+    "id": "E0213",
+    "kind": "dns",
+    "source": "dns",
+    "target": "example.site NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193195334Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "a544421f2f8d72caaa09b9d4021437bded4fc411f8e8e604b219fdc0a95978aa"
+  },
+  {
+    "id": "E0214",
+    "kind": "dns",
+    "source": "dns",
+    "target": "example-vpn.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.1931989Z",
+    "status": "unregistered",
+    "bytes": 32,
+    "sha256": "a1dd83fb183ff8641514791e0311c7a09a685c69f943a6f9f14547a169f12829"
+  },
+  {
+    "id": "E0215",
+    "kind": "dns",
+    "source": "dns",
+    "target": "example4.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.19320284Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "4503c0212082f3287ec936bf476cea5d004da059dec0781045d248b4e16aa69f"
+  },
+  {
+    "id": "E0216",
+    "kind": "dns",
+    "source": "dns",
+    "target": "exampleu.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.1932085Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "06be0acb61fd147de050240cae83912e9daa3e3155704c0347bdc41c1d76ee20"
+  },
+  {
+    "id": "E0217",
+    "kind": "dns",
+    "source": "dns",
+    "target": "sxample.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193218345Z",
+    "status": "unregistered",
+    "bytes": 28,
+    "sha256": "3ff33182eb89aa82341cfdee606eddb69ece32d7b93e775987a43b7f1c5eec15"
+  },
+  {
+    "id": "E0218",
+    "kind": "dns",
+    "source": "dns",
+    "target": "example.store NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193221902Z",
+    "status": "unregistered",
+    "bytes": 30,
+    "sha256": "615c02cbc8159ecb4e68e8749ef8e21ee7323d9d8502d3c60b75a64a827a65f8"
+  },
+  {
+    "id": "E0219",
+    "kind": "dns",
+    "source": "dns",
+    "target": "example-web.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193226129Z",
+    "status": "unregistered",
+    "bytes": 32,
+    "sha256": "3c9e509a116fd1638effc6c873607ba6d4bdd03bb4389413d09ac14e66d979db"
+  },
+  {
+    "id": "E0220",
+    "kind": "dns",
+    "source": "dns",
+    "target": "exampled.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193229662Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "3179de39e2710620d2c6ab7c673378f59d2850244425ab1fd99f5273cd129142"
+  },
+  {
+    "id": "E0221",
+    "kind": "dns",
+    "source": "dns",
+    "target": "examplev.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193235457Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "34d058cf8a2a5224ff8e4479af7fb1f3bee36e0e8dbc2c362a6c020ca37691e2"
+  },
+  {
+    "id": "E0222",
+    "kind": "dns",
+    "source": "dns",
+    "target": "wxample.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193238947Z",
+    "status": "unregistered",
+    "bytes": 28,
+    "sha256": "fbd4a482820303ec87289f00ac7199774826bcb0bfefa8ff1823244bdeacedeb"
+  },
+  {
+    "id": "E0223",
+    "kind": "dns",
+    "source": "dns",
+    "target": "example.support NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.19324434Z",
+    "status": "unregistered",
+    "bytes": 32,
+    "sha256": "3739acd7bc472d93cf3c939a38c841daf37bc3df1843b555cfb4efd3013f9369"
+  },
+  {
+    "id": "E0224",
+    "kind": "dns",
+    "source": "dns",
+    "target": "exampleaccount.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193252008Z",
+    "status": "unregistered",
+    "bytes": 35,
+    "sha256": "dc881666f78e31e6e308406cff6e5862e049606ed5add4dabe478b185d1de937"
+  },
+  {
+    "id": "E0225",
+    "kind": "dns",
+    "source": "dns",
+    "target": "exampler.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193261356Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "2527d5513862fd358920302552066c54570b380d9be5cda6297c20e63b4745f7"
+  },
+  {
+    "id": "E0226",
+    "kind": "dns",
+    "source": "dns",
+    "target": "examplex.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.19326478Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "27f77a4492cf212531a670e320c96131b5687fa1d5e973fd41af026683e75c9d"
+  },
+  {
+    "id": "E0227",
+    "kind": "dns",
+    "source": "dns",
+    "target": "example.tech NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193270522Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "74e93caeb4694bb24cb380a3178b96ef630e1a267203764a3d94bfa6da1c4100"
+  },
+  {
+    "id": "E0228",
+    "kind": "dns",
+    "source": "dns",
+    "target": "exampleadmin.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193274048Z",
+    "status": "unregistered",
+    "bytes": 33,
+    "sha256": "f24d5dd02edc423165a366f53a60a77c96c50810955ce082b98076f1e306bffa"
+  },
+  {
+    "id": "E0229",
+    "kind": "dns",
+    "source": "dns",
+    "target": "examples.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.19328316Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "9f2c6f179e21fca3c536e583000515e103d83079dc08bc578a27d0b41b816715"
+  },
+  {
+    "id": "E0230",
+    "kind": "dns",
+    "source": "dns",
+    "target": "exampley.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193286684Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "724b2d133c2db104e965d5ce298ffe027314f472bfd416061bd8852e728d7c2b"
+  },
+  {
+    "id": "E0231",
+    "kind": "dns",
+    "source": "dns",
+    "target": "example.top NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193290851Z",
+    "status": "unregistered",
+    "bytes": 28,
+    "sha256": "6e0b9014dd287639d1599050a3b64885406bfe27cd22b9abbd3714186fe8492a"
+  },
+  {
+    "id": "E0232",
+    "kind": "dns",
+    "source": "dns",
+    "target": "exampleapp.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193296244Z",
+    "status": "unregistered",
+    "bytes": 31,
+    "sha256": "0de90cdd69ffedb3d61202b671387f4171a1768d9dcd4a9271969cdb8682e98e"
+  },
+  {
+    "id": "E0233",
+    "kind": "dns",
+    "source": "dns",
+    "target": "examplew.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193300261Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "50474d4d0e380a0a4fc93052ffa5b45c31b80d5ba64b8c06097ea22f0c94fb4d"
+  },
+  {
+    "id": "E0234",
+    "kind": "dns",
+    "source": "dns",
+    "target": "examplez.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193303759Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "807b82c9b0beb53d5b895b650ec98939d4ab3017687f391b72c0b56549f5df3d"
+  },
+  {
+    "id": "E0235",
+    "kind": "dns",
+    "source": "dns",
+    "target": "example.tv NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193307699Z",
+    "status": "unregistered",
+    "bytes": 27,
+    "sha256": "f60cc004c202c92a8bb1842135150b754ae4935663c1a0da7f587648a4704c8c"
+  },
+  {
+    "id": "E0236",
+    "kind": "dns",
+    "source": "dns",
+    "target": "exampleauth.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.19331128Z",
+    "status": "unregistered",
+    "bytes": 32,
+    "sha256": "dcfdd2959c4d9d1498b7b21cfaae5d9df3191b0512751dd3b743258b7e89afbc"
+  },
+  {
+    "id": "E0237",
+    "kind": "dns",
+    "source": "dns",
+    "target": "examplke.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193315162Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "00c6b0efb538b3954750ba2f51c738d68718f91b7d10905d7e36bab1532944a7"
+  },
+  {
+    "id": "E0238",
+    "kind": "dns",
+    "source": "dns",
+    "target": "example.uk NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193321064Z",
+    "status": "unregistered",
+    "bytes": 27,
+    "sha256": "2e634b09ba8dc201b26713d116c95fd27c37e77eb36d0aac6123ee90c66c17b2"
+  },
+  {
+    "id": "E0239",
+    "kind": "dns",
+    "source": "dns",
+    "target": "examplebilling.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193326729Z",
+    "status": "unregistered",
+    "bytes": 35,
+    "sha256": "a61349fdab7b690baa031385aafdceec7201dd5d562ad65cc6ac08683604dcdc"
+  },
+  {
+    "id": "E0240",
+    "kind": "dns",
+    "source": "dns",
+    "target": "examploe.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193330194Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "270dce4c70d9fac74e9c38d49599c9890adbce6c54742747a06c9179f9aae1fd"
+  },
+  {
+    "id": "E0241",
+    "kind": "dns",
+    "source": "dns",
+    "target": "example.us NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193334079Z",
+    "status": "unregistered",
+    "bytes": 27,
+    "sha256": "91a43b50ec3e2278eca27cc16f30dbe74eefce3f17180d338ca19d199056f6c7"
+  },
+  {
+    "id": "E0242",
+    "kind": "dns",
+    "source": "dns",
+    "target": "examplehelpdesk.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193337679Z",
+    "status": "unregistered",
+    "bytes": 36,
+    "sha256": "3a8be090e4bd4ae7846cad34586a884352c93eafec2986c7a1189a4c14752c21"
+  },
+  {
+    "id": "E0243",
+    "kind": "dns",
+    "source": "dns",
+    "target": "examplpe.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193343338Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "aa35e943369a1e84102bd7501320eb5187650bf3ab6052e1853e7d3885674529"
+  },
+  {
+    "id": "E0244",
+    "kind": "dns",
+    "source": "dns",
+    "target": "example.xyz NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193348892Z",
+    "status": "unregistered",
+    "bytes": 28,
+    "sha256": "813a87aaa3e154e54fba3f186ea362143c7a089d6d327c61652697c433dea1a3"
+  },
+  {
+    "id": "E0245",
+    "kind": "dns",
+    "source": "dns",
+    "target": "examplelogin.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193352999Z",
+    "status": "unregistered",
+    "bytes": 33,
+    "sha256": "bb7fac85c6103d848f8f5ef9113a22dc11a15e9a26db552aa649307e594438db"
+  },
+  {
+    "id": "E0246",
+    "kind": "dns",
+    "source": "dns",
+    "target": "examplre.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193389473Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "a1295d6bcca5e85bb9b473b2c7d6698f228ee284eaa5d875b51e5034160e1c33"
+  },
+  {
+    "id": "E0247",
+    "kind": "dns",
+    "source": "dns",
+    "target": "examplemail.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193399807Z",
+    "status": "unregistered",
+    "bytes": 32,
+    "sha256": "b48eda5a70fc1a5082be03dfad3db7b639e6c84031363c4d3bba6e2e7f12b4f4"
+  },
+  {
+    "id": "E0248",
+    "kind": "dns",
+    "source": "dns",
+    "target": "examplse.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193407729Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "7c51aec8b00e3f1ee9d7765cf9d721077c08c13518013b2ede997d48dae2e142"
+  },
+  {
+    "id": "E0249",
+    "kind": "dns",
+    "source": "dns",
+    "target": "exampleofficial.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193417901Z",
+    "status": "unregistered",
+    "bytes": 36,
+    "sha256": "75dea43d4b3aabbf13ff701e753676b5cd3de15ef4ea3e8ba815a5c95e24f038"
+  },
+  {
+    "id": "E0250",
+    "kind": "dns",
+    "source": "dns",
+    "target": "examplwe.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193422619Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "758b01678fea6af0b5e6537e4ee9ee1babf9befa393ab9e9d0ffefa0609e9197"
+  },
+  {
+    "id": "E0251",
+    "kind": "dns",
+    "source": "dns",
+    "target": "exampleonline.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.19342702Z",
+    "status": "unregistered",
+    "bytes": 34,
+    "sha256": "394c3420fcb84416ae5ace6db535749ee2b6fc387255f0d2697cb1d589c0a9f3"
+  },
+  {
+    "id": "E0252",
+    "kind": "dns",
+    "source": "dns",
+    "target": "exampole.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193430515Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "6cdc9703dc912252da7d35f82a887ad0e6fa6b477219e4524395331fac256dc5"
+  },
+  {
+    "id": "E0253",
+    "kind": "dns",
+    "source": "dns",
+    "target": "examplepay.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193434609Z",
+    "status": "unregistered",
+    "bytes": 31,
+    "sha256": "7dd74e6cff211d22b6a5380ecba297ad94a85739bd9dc1ad6d2be848a3b038c8"
+  },
+  {
+    "id": "E0254",
+    "kind": "dns",
+    "source": "dns",
+    "target": "exanmple.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193440198Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "029f6e072d78625634a934208ca87f5a216c64731329c18c3e7f30ab41f56de0"
+  },
+  {
+    "id": "E0255",
+    "kind": "dns",
+    "source": "dns",
+    "target": "exampleportal.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193445934Z",
+    "status": "unregistered",
+    "bytes": 34,
+    "sha256": "e4d807eff5ae7c1d9ef282fa88da6de10b9f23ff09a08afb8de5cda0fa161db0"
+  },
+  {
+    "id": "E0256",
+    "kind": "dns",
+    "source": "dns",
+    "target": "exaqmple.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193449721Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "87dff4696b49933bb742485003fb2da5cb9836ef87f592b84ed78c6bea4bb61f"
+  },
+  {
+    "id": "E0257",
+    "kind": "dns",
+    "source": "dns",
+    "target": "examplesecure.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193455954Z",
+    "status": "unregistered",
+    "bytes": 34,
+    "sha256": "44cba13e67dd07a423f70c32684e00465f98648324270f3766873ed0aa873dda"
+  },
+  {
+    "id": "E0258",
+    "kind": "dns",
+    "source": "dns",
+    "target": "exasmple.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193463326Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "6ec647298c1463652c81d3a191ddc13f0a24b430f20a14c35626e3ad3eec943d"
+  },
+  {
+    "id": "E0259",
+    "kind": "dns",
+    "source": "dns",
+    "target": "exampleservice.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193467285Z",
+    "status": "unregistered",
+    "bytes": 35,
+    "sha256": "178dbc9a7d5b10f57c247a5bbea1168c1ec4f0fc58e2067694cfb1987dd47ebd"
+  },
+  {
+    "id": "E0260",
+    "kind": "dns",
+    "source": "dns",
+    "target": "exawmple.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193472783Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "b9de2a0d6d46d24107ef658679034214855b81ee3c49916889f27d707cdee698"
+  },
+  {
+    "id": "E0261",
+    "kind": "dns",
+    "source": "dns",
+    "target": "examplesignin.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.19348097Z",
+    "status": "unregistered",
+    "bytes": 34,
+    "sha256": "c11637795ce6ad2502ca0b85cb62cc2227e8b991f74dbb35760651e2354ab1a6"
+  },
+  {
+    "id": "E0262",
+    "kind": "dns",
+    "source": "dns",
+    "target": "exazmple.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193484595Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "c351f97275c7ee154d1f4bbd620e440f528fe0e0103ba6ca225b7a095f321a1c"
+  },
+  {
+    "id": "E0263",
+    "kind": "dns",
+    "source": "dns",
+    "target": "examplesso.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193488672Z",
+    "status": "unregistered",
+    "bytes": 31,
+    "sha256": "9eff6bb52da5f216a2216ffcbf0fc42c34657cf7b7e37c6d83961e1234117d47"
+  },
+  {
+    "id": "E0264",
+    "kind": "dns",
+    "source": "dns",
+    "target": "excample.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193492227Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "daa69ad2005ab3e7c59594beb2a41fd6797137859ce9f7eec1c44ac27598d846"
+  },
+  {
+    "id": "E0265",
+    "kind": "dns",
+    "source": "dns",
+    "target": "examplesupport.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193500967Z",
+    "status": "unregistered",
+    "bytes": 35,
+    "sha256": "2e5dc08a7b935b2d0b3493bb88fb02709d9c1b53190f80a086b9665d71417af4"
+  },
+  {
+    "id": "E0266",
+    "kind": "dns",
+    "source": "dns",
+    "target": "exdample.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193504675Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "c4ed5392bf64105f85582b0cd747ca3a4d8e92a298c5677d3507c04ea23d8998"
+  },
+  {
+    "id": "E0267",
+    "kind": "dns",
+    "source": "dns",
+    "target": "exampleupdate.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193508827Z",
+    "status": "unregistered",
+    "bytes": 34,
+    "sha256": "90d949e32ee6df75ba2fbe7d55284215d60b5c454906ecc758508966abac419d"
+  },
+  {
+    "id": "E0268",
+    "kind": "dns",
+    "source": "dns",
+    "target": "exqample.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193512279Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "4ca4c0ac1deb0d838b8d92f360c7d3be10067352a632d0584269f340b264cd9e"
+  },
+  {
+    "id": "E0269",
+    "kind": "dns",
+    "source": "dns",
+    "target": "exampleverify.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193516424Z",
+    "status": "unregistered",
+    "bytes": 34,
+    "sha256": "ae9d6767f48039ab197fdcb0d767bd704916d8dceb4da4260f0ee8c9a15799f3"
+  },
+  {
+    "id": "E0270",
+    "kind": "dns",
+    "source": "dns",
+    "target": "exsample.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193519855Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "7d7fc0826bdba5473f13073ba1f762895f287425a08c408813742c08f6cac178"
+  },
+  {
+    "id": "E0271",
+    "kind": "dns",
+    "source": "dns",
+    "target": "examplevpn.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.1935289Z",
+    "status": "unregistered",
+    "bytes": 31,
+    "sha256": "b37ebcdb9a0a21109801c2163ffcf2fe2a43722a9ceb6f0b7914885d9e88aac8"
+  },
+  {
+    "id": "E0272",
+    "kind": "dns",
+    "source": "dns",
+    "target": "exwample.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193536238Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "3129a7d546b5a132c106eb1f51c0ac089c075baa29d5d39c2fe58d5b3cc2267b"
+  },
+  {
+    "id": "E0273",
+    "kind": "dns",
+    "source": "dns",
+    "target": "exampleweb.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193540135Z",
+    "status": "unregistered",
+    "bytes": 31,
+    "sha256": "282f7c323e0c0009e93e8e8374cd0c3318b897501cf79cbb31e12f129e1a1744"
+  },
+  {
+    "id": "E0274",
+    "kind": "dns",
+    "source": "dns",
+    "target": "exzample.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193543507Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "abfd1d45121a3309f988c2106db2137f58bba813b65b2a2d3abbbfa5b0d55b12"
+  },
+  {
+    "id": "E0275",
+    "kind": "dns",
+    "source": "dns",
+    "target": "helpdesk-example.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193547632Z",
+    "status": "unregistered",
+    "bytes": 37,
+    "sha256": "294ffc3898dbea72419081b6f3bbf8947dc1cfb0362a1764e44552997cf7cd36"
+  },
+  {
+    "id": "E0276",
+    "kind": "dns",
+    "source": "dns",
+    "target": "ezxample.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193551733Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "8d68e88be2160596cb8796b13821d64e40f76fb0077bc1951fa0542059c75938"
+  },
+  {
+    "id": "E0277",
+    "kind": "dns",
+    "source": "dns",
+    "target": "login-example.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193561636Z",
+    "status": "unregistered",
+    "bytes": 34,
+    "sha256": "6f885c556e00037e23d3d4a10bfdd21f4882ba8f23f8c6c73a5687e055cc5090"
+  },
+  {
+    "id": "E0278",
+    "kind": "dns",
+    "source": "dns",
+    "target": "rexample.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193565137Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "42fe5ea6661dd94bf7c473230f147069593c5e0e3bf20d40dc131c668033a136"
+  },
+  {
+    "id": "E0279",
+    "kind": "dns",
+    "source": "dns",
+    "target": "mail-example.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193569051Z",
+    "status": "unregistered",
+    "bytes": 33,
+    "sha256": "797f50619b879f64d3b837272596930d7d29b2e1d9788a1543f6de2174f6703a"
+  },
+  {
+    "id": "E0280",
+    "kind": "dns",
+    "source": "dns",
+    "target": "sexample.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.19357255Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "8dd8881b491c0a7fd0e88d59dee60cfc971f7b313df292abe663de2d86999dc8"
+  },
+  {
+    "id": "E0281",
+    "kind": "dns",
+    "source": "dns",
+    "target": "official-example.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193576664Z",
+    "status": "unregistered",
+    "bytes": 37,
+    "sha256": "648fed185fb026f0d2b7d2b25f2f6307504fbf18228dd45713f4a7ab427bfdc8"
+  },
+  {
+    "id": "E0282",
+    "kind": "dns",
+    "source": "dns",
+    "target": "wexample.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193581869Z",
+    "status": "unregistered",
+    "bytes": 29,
+    "sha256": "7e9180174137b952652a42e7d253317c031aa18039c5ddd9ed5c9e70d75687fc"
+  },
+  {
+    "id": "E0283",
+    "kind": "dns",
+    "source": "dns",
+    "target": "online-example.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193585916Z",
+    "status": "unregistered",
+    "bytes": 35,
+    "sha256": "29d5295879f6ca0606b5407238d4f72bc1fd9e73ccf5b142c16397daed3ec1a1"
+  },
+  {
+    "id": "E0284",
+    "kind": "dns",
+    "source": "dns",
+    "target": "pay-example.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193589561Z",
+    "status": "unregistered",
+    "bytes": 32,
+    "sha256": "093f1f40e12291bf2acbfccbb4c17b74282962129081b397a7fc6470c0b9ef59"
+  },
+  {
+    "id": "E0285",
+    "kind": "dns",
+    "source": "dns",
+    "target": "portal-example.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193593683Z",
+    "status": "unregistered",
+    "bytes": 35,
+    "sha256": "7cd79e89f56fabb6906fde59ffeffb2f87e229c32ef41a92b746096908818ab7"
+  },
+  {
+    "id": "E0286",
+    "kind": "dns",
+    "source": "dns",
+    "target": "secure-example.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193597288Z",
+    "status": "unregistered",
+    "bytes": 35,
+    "sha256": "1a68e06a818ee93628aabc2b189766722b83832c1698d96a66446c3acd2d34bc"
+  },
+  {
+    "id": "E0287",
+    "kind": "dns",
+    "source": "dns",
+    "target": "service-example.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193605083Z",
+    "status": "unregistered",
+    "bytes": 36,
+    "sha256": "6fd1a0f49ac940b71abd728dc3d2e2b95dbe50e7410ff2266cb351f79d3f80d5"
+  },
+  {
+    "id": "E0288",
+    "kind": "dns",
+    "source": "dns",
+    "target": "signin-example.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.19361231Z",
+    "status": "unregistered",
+    "bytes": 35,
+    "sha256": "34e34cf8b17be71d85851af4a7dd195a9aa4f9c8005f0c74ca46b1b02ec13cf8"
+  },
+  {
+    "id": "E0289",
+    "kind": "dns",
+    "source": "dns",
+    "target": "sso-example.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193618494Z",
+    "status": "unregistered",
+    "bytes": 32,
+    "sha256": "b9966635e657002e130ea4372cc62f481ff2092fab2e1a674ad83391cb64eba3"
+  },
+  {
+    "id": "E0290",
+    "kind": "dns",
+    "source": "dns",
+    "target": "support-example.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193622198Z",
+    "status": "unregistered",
+    "bytes": 36,
+    "sha256": "f917db1bb549cdab25d9d6d19160c6fcb7baa5b2202a98a9a81be9572a0bb086"
+  },
+  {
+    "id": "E0291",
+    "kind": "dns",
+    "source": "dns",
+    "target": "update-example.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193626072Z",
+    "status": "unregistered",
+    "bytes": 35,
+    "sha256": "f8abd805a8e1a3a38c6aae20661327af8d44e99f0c086f2b65a178d3849b1793"
+  },
+  {
+    "id": "E0292",
+    "kind": "dns",
+    "source": "dns",
+    "target": "verify-example.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.19363321Z",
+    "status": "unregistered",
+    "bytes": 35,
+    "sha256": "9ad1133b398c9535238902fc245bb67a4ea8a20ec7517ff7d9f27d3de2b1ce1e"
+  },
+  {
+    "id": "E0293",
+    "kind": "dns",
+    "source": "dns",
+    "target": "vpn-example.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193639153Z",
+    "status": "unregistered",
+    "bytes": 32,
+    "sha256": "a7d491b6ce47634f983c50488c72450e7ff7cbe34cfa693f99d1b00bd2110395"
+  },
+  {
+    "id": "E0294",
+    "kind": "dns",
+    "source": "dns",
+    "target": "web-example.com NS/MX/A",
+    "fetched_at": "2026-11-02T20:04:05.193644564Z",
+    "status": "unregistered",
+    "bytes": 32,
+    "sha256": "51d86bb777a0aec20d4e2c1cc8aa8f64785e77648a62a8c057589b9f96f51070"
+  },
+  {
+    "id": "E0295",
+    "kind": "http",
+    "source": "crtsh",
+    "target": "http://127.0.0.1:43045/?q=examp1e.com\u0026output=json",
+    "fetched_at": "2026-11-02T20:04:05.193780052Z",
+    "status": "200",
+    "bytes": 72,
+    "sha256": "e33815f00639c533f156f2bef2feffb9fa3473bcc6856df28d583bc50fa808b3"
+  },
+  {
+    "id": "E0296",
+    "kind": "http",
+    "source": "crtsh",
+    "target": "http://127.0.0.1:43045/?q=exampl3.com\u0026output=json",
+    "fetched_at": "2026-11-02T20:04:06.19426812Z",
+    "status": "200",
+    "bytes": 72,
+    "sha256": "bd32b2dd470ee8ded825da8fd61136771114ad394de5af15b9b2887e601636d8"
+  },
+  {
+    "id": "E0297",
+    "kind": "http",
+    "source": "crtsh",
+    "target": "http://127.0.0.1:43045/?q=exmple.com\u0026output=json",
+    "fetched_at": "2026-11-02T20:04:07.194147942Z",
+    "status": "200",
+    "bytes": 72,
+    "sha256": "99533a0e90ec6682748e72f012d720b9be9f9877cf617db5d2712ed0fb07a1e2"
+  }
+]

@@ -1,0 +1,49 @@
+name: Test
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  unit-race:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.22"
+          cache: true
+      - name: Unit tests (application packages)
+        run: go test ./internal/... ./cmd/... -count=1
+      - name: Race tests (application packages)
+        run: go test -race ./internal/... ./cmd/... -count=1
+      - name: Vet
+        run: go vet ./internal/... ./cmd/...
+      - name: Format gate
+        run: test -z "$(gofmt -l internal cmd)"
+
+  fuzz-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.22"
+      - name: Fuzz smoke (bounded)
+        run: |
+          go test -run '^$' -fuzz=FuzzAnalyzeBytes -fuzztime=5s ./internal/email
+          go test -run '^$' -fuzz=FuzzManifest -fuzztime=5s ./internal/repro
+          go test -run '^$' -fuzz=FuzzDecodeExport -fuzztime=5s ./internal/evidence
+
+  benchmarks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.22"
+      - name: Benchmark smoke (bounded)
+        run: go test -run '^$' -bench . -benchtime=1x ./internal/perf ./internal/auth ./internal/iocs ./internal/campaign ./internal/evidence

@@ -1,0 +1,11 @@
+Received: from bulk.evil-sender.test (bulk.evil-sender.test [198.51.100.77]) by mx.example.net with ESMTP; Tue, 10 Nov 2026 08:30:00 +0000
+Authentication-Results: mx.example.net; spf=softfail smtp.mailfrom=bounce@evil-sender.test; dkim=none; dmarc=fail header.from=paypa1.com
+Return-Path: <bounce@evil-sender.test>
+From: PayPal Service <service@paypa1.com>
+To: other@example.net
+Subject: Action required: confirm your password
+Date: Tue, 10 Nov 2026 08:30:00 +0000
+Message-ID: <p2@evil-sender.test>
+Content-Type: text/plain; charset=utf-8
+
+Your password expires today. Sign in at http://198.51.100.9/paypal/login.php to keep your account.

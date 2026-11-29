@@ -1,0 +1,312 @@
+{
+  "nodes": [
+    {
+      "id": "cname:example-blog.github.io",
+      "label": "example-blog.github.io",
+      "type": "cname"
+    },
+    {
+      "id": "host:api.example.com",
+      "label": "api.example.com",
+      "type": "host",
+      "alive": true
+    },
+    {
+      "id": "host:blog.example.com",
+      "label": "blog.example.com",
+      "type": "host",
+      "alive": true
+    },
+    {
+      "id": "host:dev-portal.example.com",
+      "label": "dev-portal.example.com",
+      "type": "host",
+      "alive": true
+    },
+    {
+      "id": "host:example.com",
+      "label": "example.com",
+      "type": "domain",
+      "alive": true
+    },
+    {
+      "id": "host:mail.example.com",
+      "label": "mail.example.com",
+      "type": "host",
+      "alive": true
+    },
+    {
+      "id": "host:shop.example.com",
+      "label": "shop.example.com",
+      "type": "host"
+    },
+    {
+      "id": "host:staging.example.com",
+      "label": "staging.example.com",
+      "type": "host",
+      "alive": true
+    },
+    {
+      "id": "host:vpn.example.com",
+      "label": "vpn.example.com",
+      "type": "host",
+      "alive": true
+    },
+    {
+      "id": "host:www.example.com",
+      "label": "www.example.com",
+      "type": "host",
+      "alive": true
+    },
+    {
+      "id": "ip:185.199.108.153",
+      "label": "185.199.108.153",
+      "type": "ip",
+      "alive": true
+    },
+    {
+      "id": "ip:198.51.100.20",
+      "label": "198.51.100.20",
+      "type": "ip",
+      "alive": true
+    },
+    {
+      "id": "ip:198.51.100.7",
+      "label": "198.51.100.7",
+      "type": "ip",
+      "alive": true
+    },
+    {
+      "id": "ip:198.51.100.99",
+      "label": "198.51.100.99",
+      "type": "ip",
+      "alive": true
+    },
+    {
+      "id": "ip:203.0.113.10",
+      "label": "203.0.113.10",
+      "type": "ip",
+      "alive": true
+    },
+    {
+      "id": "ip:203.0.113.25",
+      "label": "203.0.113.25",
+      "type": "ip",
+      "alive": true
+    },
+    {
+      "id": "ip:203.0.113.40",
+      "label": "203.0.113.40",
+      "type": "ip",
+      "alive": true
+    },
+    {
+      "id": "ip:203.0.113.41",
+      "label": "203.0.113.41",
+      "type": "ip",
+      "alive": true
+    },
+    {
+      "id": "look:examp1e.com",
+      "label": "examp1e.com",
+      "type": "lookalike",
+      "alive": true
+    },
+    {
+      "id": "look:exampl3.com",
+      "label": "exampl3.com",
+      "type": "lookalike",
+      "alive": true
+    },
+    {
+      "id": "look:example.net",
+      "label": "example.net",
+      "type": "lookalike",
+      "alive": true
+    },
+    {
+      "id": "look:exmple.com",
+      "label": "exmple.com",
+      "type": "lookalike",
+      "alive": true
+    },
+    {
+      "id": "mx:aspmx.l.google.com",
+      "label": "aspmx.l.google.com",
+      "type": "mx",
+      "alive": true
+    },
+    {
+      "id": "ns:ns1.dns-example.net",
+      "label": "ns1.dns-example.net",
+      "type": "ns",
+      "alive": true
+    },
+    {
+      "id": "ns:ns2.dns-example.net",
+      "label": "ns2.dns-example.net",
+      "type": "ns",
+      "alive": true
+    },
+    {
+      "id": "svc:Atlassian",
+      "label": "Atlassian",
+      "type": "service",
+      "alive": true
+    },
+    {
+      "id": "svc:Google (Workspace / Search Console)",
+      "label": "Google (Workspace / Search Console)",
+      "type": "service",
+      "alive": true
+    },
+    {
+      "id": "svc:Google Workspace mail",
+      "label": "Google Workspace mail",
+      "type": "service",
+      "alive": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "host:api.example.com",
+      "to": "ip:203.0.113.40",
+      "rel": "resolves"
+    },
+    {
+      "from": "host:api.example.com",
+      "to": "ip:203.0.113.41",
+      "rel": "resolves"
+    },
+    {
+      "from": "host:blog.example.com",
+      "to": "cname:example-blog.github.io",
+      "rel": "CNAME"
+    },
+    {
+      "from": "host:blog.example.com",
+      "to": "ip:185.199.108.153",
+      "rel": "resolves"
+    },
+    {
+      "from": "host:dev-portal.example.com",
+      "to": "ip:198.51.100.7",
+      "rel": "resolves"
+    },
+    {
+      "from": "host:example.com",
+      "to": "host:api.example.com",
+      "rel": "subdomain"
+    },
+    {
+      "from": "host:example.com",
+      "to": "host:blog.example.com",
+      "rel": "subdomain"
+    },
+    {
+      "from": "host:example.com",
+      "to": "host:dev-portal.example.com",
+      "rel": "subdomain"
+    },
+    {
+      "from": "host:example.com",
+      "to": "host:mail.example.com",
+      "rel": "subdomain"
+    },
+    {
+      "from": "host:example.com",
+      "to": "host:shop.example.com",
+      "rel": "subdomain"
+    },
+    {
+      "from": "host:example.com",
+      "to": "host:staging.example.com",
+      "rel": "subdomain"
+    },
+    {
+      "from": "host:example.com",
+      "to": "host:vpn.example.com",
+      "rel": "subdomain"
+    },
+    {
+      "from": "host:example.com",
+      "to": "host:www.example.com",
+      "rel": "subdomain"
+    },
+    {
+      "from": "host:example.com",
+      "to": "ip:203.0.113.10",
+      "rel": "resolves"
+    },
+    {
+      "from": "host:example.com",
+      "to": "look:examp1e.com",
+      "rel": "lookalike:medium"
+    },
+    {
+      "from": "host:example.com",
+      "to": "look:exampl3.com",
+      "rel": "lookalike:high"
+    },
+    {
+      "from": "host:example.com",
+      "to": "look:example.net",
+      "rel": "lookalike:owned"
+    },
+    {
+      "from": "host:example.com",
+      "to": "look:exmple.com",
+      "rel": "lookalike:high"
+    },
+    {
+      "from": "host:example.com",
+      "to": "mx:aspmx.l.google.com",
+      "rel": "MX"
+    },
+    {
+      "from": "host:example.com",
+      "to": "ns:ns1.dns-example.net",
+      "rel": "NS"
+    },
+    {
+      "from": "host:example.com",
+      "to": "ns:ns2.dns-example.net",
+      "rel": "NS"
+    },
+    {
+      "from": "host:example.com",
+      "to": "svc:Atlassian",
+      "rel": "uses"
+    },
+    {
+      "from": "host:example.com",
+      "to": "svc:Google (Workspace / Search Console)",
+      "rel": "uses"
+    },
+    {
+      "from": "host:example.com",
+      "to": "svc:Google Workspace mail",
+      "rel": "uses"
+    },
+    {
+      "from": "host:mail.example.com",
+      "to": "ip:203.0.113.25",
+      "rel": "resolves"
+    },
+    {
+      "from": "host:staging.example.com",
+      "to": "ip:198.51.100.99",
+      "rel": "resolves"
+    },
+    {
+      "from": "host:vpn.example.com",
+      "to": "ip:198.51.100.20",
+      "rel": "resolves"
+    },
+    {
+      "from": "host:www.example.com",
+      "to": "ip:203.0.113.10",
+      "rel": "resolves"
+    }
+  ]
+}

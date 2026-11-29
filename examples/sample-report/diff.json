@@ -1,0 +1,81 @@
+{
+  "domain": "example.com",
+  "from": "2026-11-01T09:30:00Z",
+  "to": "2026-11-02T09:30:00Z",
+  "went_alive": [
+    "staging.example.com"
+  ],
+  "changes": [
+    {
+      "asset": "api.example.com",
+      "field": "ip addresses",
+      "added": [
+        "203.0.113.41"
+      ]
+    },
+    {
+      "asset": "shop.example.com",
+      "field": "cname",
+      "old": "old-shop.herokuapp.com"
+    },
+    {
+      "asset": "staging.example.com",
+      "field": "ip addresses",
+      "added": [
+        "198.51.100.99"
+      ]
+    }
+  ],
+  "apex_changes": [
+    {
+      "asset": "example.com",
+      "field": "DMARC",
+      "old": "v=DMARC1; p=none; rua=mailto:dmarc@example.com",
+      "new": "v=DMARC1; p=quarantine; rua=mailto:dmarc@example.com"
+    }
+  ],
+  "new_findings": [
+    {
+      "id": "F004",
+      "severity": "low",
+      "category": "exposure",
+      "asset": "staging.example.com",
+      "title": "Sensitive-sounding host is publicly resolvable",
+      "detail": "The name contains \"staging\", which often indicates an internal, test or admin system.",
+      "recommendation": "Confirm it must be public; restrict it behind VPN/SSO if not.",
+      "evidence": [
+        "E0001",
+        "E0011"
+      ]
+    }
+  ],
+  "resolved_findings": [
+    {
+      "id": "F005",
+      "severity": "low",
+      "category": "email-auth",
+      "asset": "example.com",
+      "title": "DMARC policy is p=none",
+      "detail": "DMARC is monitoring only; spoofed mail is still delivered.",
+      "recommendation": "After reviewing reports, move to p=quarantine and then p=reject.",
+      "evidence": [
+        "E0002",
+        "E0003",
+        "E0004"
+      ]
+    },
+    {
+      "id": "F001",
+      "severity": "high",
+      "category": "takeover",
+      "asset": "shop.example.com",
+      "title": "Possible subdomain takeover (Heroku)",
+      "detail": "shop.example.com is a CNAME to old-shop.herokuapp.com, which does not resolve. If the Heroku resource was deleted, an attacker may be able to claim it and serve content on your domain.",
+      "recommendation": "Remove the DNS record, or re-create the resource at the provider.",
+      "evidence": [
+        "E0001",
+        "E0010"
+      ]
+    }
+  ]
+}

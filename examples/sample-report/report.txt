@@ -1,0 +1,500 @@
+OSINTMAP REPORT: example.com
+Generated: 2026-11-02 09:30:00 UTC | Tool: osintmap 0.5.0 (stages 1-5) | Report type: scan
+Folder:    examples/sample-report
+Verify:    osintmap verify "examples/sample-report"
+Method:    passive sources only unless --probe was used (see 'Options' below)
+
+SUMMARY
+=======
+  Hosts discovered:      9 (alive 8, not resolving 1, wildcard-only 0)
+  Unique IP addresses:   8
+  Findings:              0 high, 1 medium, 5 low, 3 info
+  Sources:               1 queried, 0 failed
+  Changes since 2026-11-01 09:30: 8
+  Look-alike domains:    4 registered of 281 checked (2 with MX, 2 high risk)
+  Options:               lookalikes=true probe=false sources=crtsh
+
+DOMAIN (APEX)
+=============
+  Registrar:             Example Registrar, Inc.
+  Created:               2012-04-17
+  Expires:               2026-11-20
+  Last changed:          2026-03-01
+  Registry status:       client transfer prohibited
+  Name servers:          ns1.dns-example.net, ns2.dns-example.net
+  Mail servers (MX):     1 aspmx.l.google.com
+  SPF:                   v=spf1 include:_spf.google.com ~all
+  DMARC:                 v=DMARC1; p=quarantine; rua=mailto:dmarc@example.com
+  Third-party services:  Atlassian, Google (Workspace / Search Console), Google Workspace mail
+  Wildcard DNS:          false 
+  Evidence:              E0002 E0003 E0004
+
+CHANGES SINCE PREVIOUS SCAN
+===========================
+  Compared with scan from 2026-11-01 09:30 UTC (id 20261101T093000Z)
+
+  NOW RESOLVES  staging.example.com
+  CHANGED  example.com: DMARC: "v=DMARC1; p=none; rua=mailto:dmarc@example.com" -> "v=DMARC1; p=quarantine; rua=mailto:dmarc@example.com"
+  CHANGED  api.example.com: ip addresses: added: 203.0.113.41
+  CHANGED  shop.example.com: cname: "old-shop.herokuapp.com" -> (none)
+  CHANGED  staging.example.com: ip addresses: added: 198.51.100.99
+  NEW FINDING [LOW]  staging.example.com - Sensitive-sounding host is publicly resolvable
+  RESOLVED  [LOW] example.com - DMARC policy is p=none
+  RESOLVED  [HIGH] shop.example.com - Possible subdomain takeover (Heroku)
+
+FINDINGS (9)
+============
+
+  [MEDIUM] F001  Domain expires in under 30 days
+      Asset:    example.com   (category: registration)
+      Detail:   17 days left (expiry date 2026-11-20).
+      Fix:      Renew and enable auto-renew.
+
+  [LOW] F002  Missing security headers
+      Asset:    dev-portal.example.com   (category: headers)
+      Detail:   Not set: Strict-Transport-Security, X-Frame-Options.
+      Fix:      Add the missing headers at the web server or CDN.
+      Evidence: E0001 E0007
+
+  [LOW] F003  Sensitive-sounding host is publicly resolvable
+      Asset:    dev-portal.example.com   (category: exposure)
+      Detail:   The name contains "dev", which often indicates an internal, test or admin system.
+      Fix:      Confirm it must be public; restrict it behind VPN/SSO if not.
+      Evidence: E0001 E0007
+
+  [LOW] F004  Sensitive-sounding host is publicly resolvable
+      Asset:    staging.example.com   (category: exposure)
+      Detail:   The name contains "staging", which often indicates an internal, test or admin system.
+      Fix:      Confirm it must be public; restrict it behind VPN/SSO if not.
+      Evidence: E0001 E0011
+
+  [LOW] F005  Sensitive-sounding host is publicly resolvable
+      Asset:    vpn.example.com   (category: exposure)
+      Detail:   The name contains "vpn", which often indicates an internal, test or admin system.
+      Fix:      Confirm it must be public; restrict it behind VPN/SSO if not.
+      Evidence: E0001 E0012
+
+  [LOW] F006  Missing security headers
+      Asset:    www.example.com   (category: headers)
+      Detail:   Not set: Content-Security-Policy, Referrer-Policy.
+      Fix:      Add the missing headers at the web server or CDN.
+      Evidence: E0001 E0013
+
+  [INFO] F007  Server banner discloses a version
+      Asset:    dev-portal.example.com   (category: exposure)
+      Detail:   Server header: "Apache/2.4.57".
+      Fix:      Hide version numbers from the Server header.
+      Evidence: E0001 E0007
+
+  [INFO] F008  SPF uses soft-fail (~all)
+      Asset:    example.com   (category: email-auth)
+      Detail:   Soft-fail is common, but -all gives stronger protection once mail flows are known.
+      Evidence: E0002 E0003 E0004
+
+  [INFO] F009  Server banner discloses a version
+      Asset:    www.example.com   (category: exposure)
+      Detail:   Server header: "nginx/1.24.0".
+      Fix:      Hide version numbers from the Server header.
+      Evidence: E0001 E0013
+
+ASSETS (9)
+==========
+  HOST                    STATUS  IP ADDRESSES                VIA / PROVIDER                              CT FIRST SEEN  CERTS                       WEB                      TECH
+  example.com             alive   203.0.113.10                                                            2026-09-15     1 (latest exp. 2026-12-14)                           
+  api.example.com         alive   203.0.113.40, 203.0.113.41                                              2026-08-01     1 (latest exp. 2026-10-30)                           
+  blog.example.com        alive   185.199.108.153             CNAME example-blog.github.io; GitHub Pages  2026-10-01     1 (latest exp. 2026-12-30)                           
+  dev-portal.example.com  alive   198.51.100.7                                                            2026-10-01     1 (latest exp. 2026-12-30)  401 Sign in              Server: Apache/2.4.57
+  mail.example.com        alive   203.0.113.25                                                            2026-10-01     1 (latest exp. 2026-12-30)                           
+  shop.example.com        dark                                                                            2026-10-01     1 (latest exp. 2026-12-30)                           
+  staging.example.com     alive   198.51.100.99                                                           2026-10-28     1 (latest exp. 2027-01-26)                           
+  vpn.example.com         alive   198.51.100.20                                                           2026-10-01     1 (latest exp. 2026-12-30)                           
+  www.example.com         alive   203.0.113.10                                                            2026-09-15     1 (latest exp. 2026-12-14)  200 Example Inc. - Home  Cloudflare, Server: nginx/1.24.0, WordPress
+
+ASSET DETAILS
+=============
+
+  example.com  [alive]
+      Found by: crtsh
+      DNS status: ok
+      Latest CT issuer: C=US, O=Let's Encrypt, CN=R11
+      Evidence: E0001 E0008
+
+  api.example.com  [alive]
+      Found by: crtsh
+      DNS status: ok
+      Latest CT issuer: C=US, O=Let's Encrypt, CN=R10
+      Evidence: E0001 E0005
+
+  blog.example.com  [alive]
+      Found by: crtsh
+      DNS status: ok
+      Latest CT issuer: C=US, O=Let's Encrypt, CN=R11
+      Evidence: E0001 E0006
+
+  dev-portal.example.com  [alive]
+      Found by: crtsh
+      DNS status: ok
+      Latest CT issuer: C=US, O=Let's Encrypt, CN=R11
+      Probed URL: https://dev-portal.example.com/
+      Server: Apache/2.4.57
+      TLS: issuer "R11", valid 2026-10-01 to 2027-01-05
+      Missing headers: Strict-Transport-Security, X-Frame-Options
+      Evidence: E0001 E0007
+
+  mail.example.com  [alive]
+      Found by: crtsh
+      DNS status: ok
+      Latest CT issuer: C=US, O=Let's Encrypt, CN=R11
+      Evidence: E0001 E0009
+
+  shop.example.com  [dark]
+      Found by: crtsh
+      DNS status: nxdomain
+      Latest CT issuer: C=US, O=Let's Encrypt, CN=R11
+      Evidence: E0001 E0010
+
+  staging.example.com  [alive]
+      Found by: crtsh
+      DNS status: ok
+      Latest CT issuer: C=US, O=Let's Encrypt, CN=R11
+      Evidence: E0001 E0011
+
+  vpn.example.com  [alive]
+      Found by: crtsh
+      DNS status: ok
+      Latest CT issuer: C=US, O=Let's Encrypt, CN=R11
+      Evidence: E0001 E0012
+
+  www.example.com  [alive]
+      Found by: crtsh
+      DNS status: ok
+      Latest CT issuer: C=US, O=Let's Encrypt, CN=R11
+      Probed URL: https://www.example.com/
+      Server: nginx/1.24.0
+      TLS: issuer "R11", valid 2026-10-01 to 2026-12-15
+      Missing headers: Content-Security-Policy, Referrer-Policy
+      Evidence: E0001 E0013
+
+LOOK-ALIKE DOMAINS
+==================
+  Candidates generated: 281 | checked: 281 | registered: 4 | with MX: 2 | fresh certificate: 2
+  Risk: 2 high, 1 medium, 0 low, 1 likely owned by the target. Certificate checks: true
+
+  Changes since 2026-11-01 09:30:
+    MX-ADDED           exampl3.com: started accepting mail: 10 mx.parked-mail.test
+    CERT-ISSUED        exampl3.com: new TLS certificate issued
+    LEVEL-UP           exampl3.com: risk rose from low to high
+
+  LEVEL   SCORE  DOMAIN       TECHNIQUE  IP            MX                      CERT                          NOTES
+  HIGH    85     exampl3.com  homoglyph  192.0.2.70    10 mx.parked-mail.test  1, latest 2026-10-30 (FRESH)  domain is registered; resolves to an IP address (active site or parking); has MX records: can receive and likely send mail as a look-alike; TLS certificate issued in the last 30 days
+  HIGH    80     exmple.com   omission   192.0.2.66    10 mx.parked-mail.test  1, latest 2026-10-30 (FRESH)  domain is registered; resolves to an IP address (active site or parking); has MX records: can receive and likely send mail as a look-alike; TLS certificate issued in the last 30 days
+  MEDIUM  45     examp1e.com  homoglyph  192.0.2.67                            1, latest 2024-01-10          domain is registered; resolves to an IP address (active site or parking); has a certificate in Certificate Transparency logs
+  OWNED   35     example.net  tld-swap   203.0.113.10                                                        domain is registered; resolves to an IP address (active site or parking)
+
+SOURCES
+=======
+  SOURCE  NAMES  TIME  RESULT  EVIDENCE
+  crtsh   9      0ms   ok      E0001
+
+EVIDENCE (297 records)
+======================
+  ID     KIND  SOURCE  TIME (UTC)           STATUS        BYTES  SHA-256 (first 16)  TARGET
+  E0001  http  crtsh   2026-11-02 20:04:05  200           810    fc58950009d2c9c2    http://127.0.0.1:43045/?q=%25.example.com&output=json
+  E0002  dns   dns     2026-11-02 20:04:05  ok            243    2e2e5bc8e0f3e329    example.com NS/MX/TXT/DMARC
+  E0003  dns   dns     2026-11-02 20:04:05  nxdomain      58     1edf69fa26068e58    osintmap-dda7a64e4ac1.example.com A/AAAA/CNAME
+  E0004  http  rdap    2026-11-02 20:04:05  200           437    30976e1d979922df    http://127.0.0.1:43045/rdap/example.com
+  E0005  dns   dns     2026-11-02 20:04:05  ok            59     490215669fd67f0a    api.example.com A/AAAA/CNAME
+  E0006  dns   dns     2026-11-02 20:04:05  ok            72     60c7f6736eca3489    blog.example.com A/AAAA/CNAME
+  E0007  dns   dns     2026-11-02 20:04:05  ok            53     4959b5308d430a59    dev-portal.example.com A/AAAA/CNAME
+  E0008  dns   dns     2026-11-02 20:04:05  ok            42     43ecc6d922f425e6    example.com A/AAAA/CNAME
+  E0009  dns   dns     2026-11-02 20:04:05  ok            47     7fbed33cc7144f7e    mail.example.com A/AAAA/CNAME
+  E0010  dns   dns     2026-11-02 20:04:05  nxdomain      41     f674f78acde2f7d5    shop.example.com A/AAAA/CNAME
+  E0011  dns   dns     2026-11-02 20:04:05  ok            51     1b5da5d5f041d6e0    staging.example.com A/AAAA/CNAME
+  E0012  dns   dns     2026-11-02 20:04:05  ok            47     e75761099ed918ab    vpn.example.com A/AAAA/CNAME
+  E0013  dns   dns     2026-11-02 20:04:05  ok            46     1f1d34ad0e8a98e1    www.example.com A/AAAA/CNAME
+  E0014  dns   dns     2026-11-02 20:04:05  unregistered  28     c457ac9b7023c7fe    3xample.com NS/MX/A
+  E0015  dns   dns     2026-11-02 20:04:05  unregistered  28     cacd67b2ddca4b6b    eaxmple.com NS/MX/A
+  E0016  dns   dns     2026-11-02 20:04:05  unregistered  27     2a31de7bd99cbcac    eample.com NS/MX/A
+  E0017  dns   dns     2026-11-02 20:04:05  unregistered  28     39d3b9ac04879f6a    4xample.com NS/MX/A
+  E0018  dns   dns     2026-11-02 20:04:05  unregistered  29     ae75fbd0b219d31b    eexample.com NS/MX/A
+  E0019  dns   dns     2026-11-02 20:04:05  unregistered  29     d7eccd2495c0641d    e-xample.com NS/MX/A
+  E0020  dns   dns     2026-11-02 20:04:05  unregistered  27     a990e433a10c97be    example.ai NS/MX/A
+  E0021  dns   dns     2026-11-02 20:04:05  unregistered  36     861d6307a1c6189b    account-example.com NS/MX/A
+  E0022  dns   dns     2026-11-02 20:04:05  unregistered  28     49b78d242d2c39cc    axample.com NS/MX/A
+  E0023  dns   dns     2026-11-02 20:04:05  unregistered  29     edc65d6af450ff4e    3example.com NS/MX/A
+  E0024  dns   dns     2026-11-02 20:04:05  unregistered  29     8835a0e4bbf3be8b    example0.com NS/MX/A
+  E0025  dns   dns     2026-11-02 20:04:05  unregistered  28     884b5508cfed15e0    e8ample.com NS/MX/A
+  E0026  dns   dns     2026-11-02 20:04:05  unregistered  29     a5aefddc4628795e    e.xample.com NS/MX/A
+  E0027  dns   dns     2026-11-02 20:04:05  unregistered  28     19a975b8fc2db388    ex4mple.com NS/MX/A
+  E0028  dns   dns     2026-11-02 20:04:05  unregistered  28     994cb2b65f51d79b    examlpe.com NS/MX/A
+  E0029  dns   dns     2026-11-02 20:04:05  unregistered  27     00689e49e5528a0c    examle.com NS/MX/A
+  E0030  dns   dns     2026-11-02 20:04:05  unregistered  28     aedb04aae5cb51d0    dxample.com NS/MX/A
+  E0031  dns   dns     2026-11-02 20:04:05  unregistered  29     db97081deea90516    exaample.com NS/MX/A
+  E0032  dns   dns     2026-11-02 20:04:05  unregistered  29     ceac8275fc536943    ex-ample.com NS/MX/A
+  E0033  dns   dns     2026-11-02 20:04:05  unregistered  28     e2890f7d27d3ab45    example.app NS/MX/A
+  E0034  dns   dns     2026-11-02 20:04:05  unregistered  34     b02d01954d89966d    admin-example.com NS/MX/A
+  E0035  dns   dns     2026-11-02 20:04:05  unregistered  28     ccf65b8ece1f2ca9    exampla.com NS/MX/A
+  E0036  dns   dns     2026-11-02 20:04:05  unregistered  29     f5eeee2f597be861    4example.com NS/MX/A
+  E0037  dns   dns     2026-11-02 20:04:05  unregistered  29     9f1c84505d7644fe    example1.com NS/MX/A
+  E0038  dns   dns     2026-11-02 20:04:05  unregistered  28     e11e16fbe7b110fe    ehample.com NS/MX/A
+  E0039  dns   dns     2026-11-02 20:04:05  unregistered  29     484d3744b232db48    ex.ample.com NS/MX/A
+  E0040  dns   dns     2026-11-02 20:04:05  registered    61     37d3250d334bb39f    examp1e.com NS/MX/A
+  E0041  dns   dns     2026-11-02 20:04:05  unregistered  28     361507708b2e72be    exampel.com NS/MX/A
+  E0042  dns   dns     2026-11-02 20:04:05  unregistered  27     467ed5ca41d7d671    exampe.com NS/MX/A
+  E0043  dns   dns     2026-11-02 20:04:05  unregistered  28     b033898c6494d3d6    ecample.com NS/MX/A
+  E0044  dns   dns     2026-11-02 20:04:05  unregistered  29     3d70624bab0cd169    exammple.com NS/MX/A
+  E0045  dns   dns     2026-11-02 20:04:05  unregistered  29     40bd8f51077d0b90    exa-mple.com NS/MX/A
+  E0046  dns   dns     2026-11-02 20:04:05  unregistered  28     e038467538218d24    example.biz NS/MX/A
+  E0047  dns   dns     2026-11-02 20:04:05  unregistered  32     66d4385a0270d7db    app-example.com NS/MX/A
+  E0048  dns   dns     2026-11-02 20:04:05  unregistered  28     3acd1c54b6c5d759    exampli.com NS/MX/A
+  E0049  dns   dns     2026-11-02 20:04:05  unregistered  29     33a1a08ee7bf552e    dexample.com NS/MX/A
+  E0050  dns   dns     2026-11-02 20:04:05  unregistered  29     e282555520e182d5    example2.com NS/MX/A
+  E0051  dns   dns     2026-11-02 20:04:05  unregistered  28     cd46c80fb2e0436e    epample.com NS/MX/A
+  E0052  dns   dns     2026-11-02 20:04:05  unregistered  29     e45f9143c42de0aa    exa.mple.com NS/MX/A
+  E0053  dns   dns     2026-11-02 20:04:05  unregistered  28     732a53c27871e2ad    exampie.com NS/MX/A
+  E0054  dns   dns     2026-11-02 20:04:05  unregistered  28     fa06100866d17564    exapmle.com NS/MX/A
+  E0055  dns   dns     2026-11-02 20:04:05  unregistered  27     dd14e6035893d4af    exampl.com NS/MX/A
+  E0056  dns   dns     2026-11-02 20:04:05  unregistered  28     cd8a4c86fdcb98df    edample.com NS/MX/A
+  E0057  dns   dns     2026-11-02 20:04:05  unregistered  29     3078e47dcd1b5dbd    examplee.com NS/MX/A
+  E0058  dns   dns     2026-11-02 20:04:05  unregistered  29     1193f5cc3d018c53    exam-ple.com NS/MX/A
+  E0059  dns   dns     2026-11-02 20:04:05  unregistered  27     2a0d68ac6f61727b    example.cc NS/MX/A
+  E0060  dns   dns     2026-11-02 20:04:05  unregistered  33     d8868d9bed4ec0d7    auth-example.com NS/MX/A
+  E0061  dns   dns     2026-11-02 20:04:05  unregistered  28     a912d6959b7ff4b1    examplo.com NS/MX/A
+  E0062  dns   dns     2026-11-02 20:04:05  unregistered  29     096f5f3742778b7e    e3xample.com NS/MX/A
+  E0063  dns   dns     2026-11-02 20:04:05  unregistered  29     8e2c05b45477e28b    example5.com NS/MX/A
+  E0064  dns   dns     2026-11-02 20:04:05  unregistered  28     7bdcaf6611d6ea1e    exa-ple.com NS/MX/A
+  E0065  dns   dns     2026-11-02 20:04:05  unregistered  29     6092a383be008f32    exam.ple.com NS/MX/A
+  E0066  dns   dns     2026-11-02 20:04:05  registered    83     668657f5c6ed8b48    exampl3.com NS/MX/A
+  E0067  dns   dns     2026-11-02 20:04:05  unregistered  28     60cc5444c766afc5    exmaple.com NS/MX/A
+  E0068  dns   dns     2026-11-02 20:04:05  unregistered  27     a57a3d7c3303549c    exaple.com NS/MX/A
+  E0069  dns   dns     2026-11-02 20:04:05  unregistered  28     87637b24830a6ada    esample.com NS/MX/A
+  E0070  dns   dns     2026-11-02 20:04:05  unregistered  29     26ba68e1e9ce82ac    examplle.com NS/MX/A
+  E0071  dns   dns     2026-11-02 20:04:05  unregistered  29     10677f68759ba95d    examp-le.com NS/MX/A
+  E0072  dns   dns     2026-11-02 20:04:05  unregistered  30     e1f16e3647100a0a    example.cloud NS/MX/A
+  E0073  dns   dns     2026-11-02 20:04:05  unregistered  36     91b6ba0fdb108755    billing-example.com NS/MX/A
+  E0074  dns   dns     2026-11-02 20:04:05  unregistered  28     468d374a988814b8    examplu.com NS/MX/A
+  E0075  dns   dns     2026-11-02 20:04:05  unregistered  29     7cd20bb6f0f0a669    e4xample.com NS/MX/A
+  E0076  dns   dns     2026-11-02 20:04:05  unregistered  29     82f6dd6a041f35a9    example6.com NS/MX/A
+  E0077  dns   dns     2026-11-02 20:04:05  unregistered  28     e7979fb4455f238b    exaeple.com NS/MX/A
+  E0078  dns   dns     2026-11-02 20:04:05  unregistered  29     6d3f025989a2d10a    examp.le.com NS/MX/A
+  E0079  dns   dns     2026-11-02 20:04:05  unregistered  35     3638effddfcadabe    xn--exampl-8of.com NS/MX/A
+  E0080  dns   dns     2026-11-02 20:04:05  unregistered  28     0f19cbf0bb5bb45f    xeample.com NS/MX/A
+  E0081  dns   dns     2026-11-02 20:04:05  registered    82     b4e84651cf5cc47f    exmple.com NS/MX/A
+  E0082  dns   dns     2026-11-02 20:04:05  unregistered  28     a3d9d0b5eb8f4af0    exajple.com NS/MX/A
+  E0083  dns   dns     2026-11-02 20:04:05  unregistered  29     d7f7ff39cb3cb443    exampple.com NS/MX/A
+  E0084  dns   dns     2026-11-02 20:04:05  unregistered  29     e00c290ab2afc6c8    exampl-e.com NS/MX/A
+  E0085  dns   dns     2026-11-02 20:04:05  unregistered  29     30827aadcd6339d2    example.club NS/MX/A
+  E0086  dns   dns     2026-11-02 20:04:05  unregistered  36     b09637154b88efd3    example-account.com NS/MX/A
+  E0087  dns   dns     2026-11-02 20:04:05  unregistered  28     479242fcd32c31e7    exemple.com NS/MX/A
+  E0088  dns   dns     2026-11-02 20:04:05  unregistered  29     2453f43153cc7e42    ecxample.com NS/MX/A
+  E0089  dns   dns     2026-11-02 20:04:05  unregistered  29     4fff8ddc32e0a61e    example7.com NS/MX/A
+  E0090  dns   dns     2026-11-02 20:04:05  unregistered  28     ce6b5494c929f2ab    exaiple.com NS/MX/A
+  E0091  dns   dns     2026-11-02 20:04:05  unregistered  29     b8bbbd43736683ef    exampl.e.com NS/MX/A
+  E0092  dns   dns     2026-11-02 20:04:05  unregistered  35     8802a14f7013f18c    xn--exampe-0kg.com NS/MX/A
+  E0093  dns   dns     2026-11-02 20:04:05  unregistered  27     9930d59efa5f3009    xample.com NS/MX/A
+  E0094  dns   dns     2026-11-02 20:04:05  unregistered  28     b884ab6b2aa75d5b    exakple.com NS/MX/A
+  E0095  dns   dns     2026-11-02 20:04:05  unregistered  29     ac9c288d31fd3eaa    exxample.com NS/MX/A
+  E0096  dns   dns     2026-11-02 20:04:05  unregistered  27     b7555a8cbce462b9    example.cn NS/MX/A
+  E0097  dns   dns     2026-11-02 20:04:05  unregistered  34     3138e221708ae6ef    example-admin.com NS/MX/A
+  E0098  dns   dns     2026-11-02 20:04:05  unregistered  28     21e7420836423566    eximple.com NS/MX/A
+  E0099  dns   dns     2026-11-02 20:04:05  unregistered  29     c7dd9f2d909b8c07    edxample.com NS/MX/A
+  E0100  dns   dns     2026-11-02 20:04:05  unregistered  29     8f214a1ac979e61f    example8.com NS/MX/A
+  E0101  dns   dns     2026-11-02 20:04:05  unregistered  28     ae991309ccf89649    exalple.com NS/MX/A
+  E0102  dns   dns     2026-11-02 20:04:05  unregistered  35     3b20b8ceec1ae2b4    xn--examle-erf.com NS/MX/A
+  E0103  dns   dns     2026-11-02 20:04:05  unregistered  28     c50d4618cf27f1e6    exam0le.com NS/MX/A
+  E0104  dns   dns     2026-11-02 20:04:05  unregistered  27     c2ef43b322692e2f    example.co NS/MX/A
+  E0105  dns   dns     2026-11-02 20:04:05  unregistered  32     16f657c2d20a4626    example-app.com NS/MX/A
+  E0106  dns   dns     2026-11-02 20:04:05  unregistered  28     22e0705a90231c16    exomple.com NS/MX/A
+  E0107  dns   dns     2026-11-02 20:04:05  unregistered  29     c11422c9b4048221    erxample.com NS/MX/A
+  E0108  dns   dns     2026-11-02 20:04:05  unregistered  29     663beb969e2d2829    example9.com NS/MX/A
+  E0109  dns   dns     2026-11-02 20:04:05  unregistered  28     af2d9f3cbe4e9d38    exampde.com NS/MX/A
+  E0110  dns   dns     2026-11-02 20:04:05  unregistered  29     858e8d2336d32913    exarnple.com NS/MX/A
+  E0111  dns   dns     2026-11-02 20:04:05  unregistered  28     e8d2a6263a81b0a1    examlle.com NS/MX/A
+  E0112  dns   dns     2026-11-02 20:04:05  unregistered  30     bd5be05a15b3ded0    example.co.in NS/MX/A
+  E0113  dns   dns     2026-11-02 20:04:05  unregistered  33     8203651e6fe919b5    example-auth.com NS/MX/A
+  E0114  dns   dns     2026-11-02 20:04:05  unregistered  28     3210c9154efbb8a1    exumple.com NS/MX/A
+  E0115  dns   dns     2026-11-02 20:04:05  unregistered  29     bcc608e4b4df31b5    esxample.com NS/MX/A
+  E0116  dns   dns     2026-11-02 20:04:05  unregistered  29     d25de60b46f6d60f    examplea.com NS/MX/A
+  E0117  dns   dns     2026-11-02 20:04:05  unregistered  28     e2f203433f990929    examphe.com NS/MX/A
+  E0118  dns   dns     2026-11-02 20:04:05  unregistered  35     4ee910c61bd07b2d    xn--exmple-4nf.com NS/MX/A
+  E0119  dns   dns     2026-11-02 20:04:05  unregistered  28     6893efe76d659201    examole.com NS/MX/A
+  E0120  dns   dns     2026-11-02 20:04:05  unregistered  30     20f75a0349e4775e    example.co.uk NS/MX/A
+  E0121  dns   dns     2026-11-02 20:04:05  unregistered  36     3de8f4be25472661    example-billing.com NS/MX/A
+  E0122  dns   dns     2026-11-02 20:04:05  unregistered  28     729fab5e091c9e36    ixample.com NS/MX/A
+  E0123  dns   dns     2026-11-02 20:04:05  unregistered  29     956f0346b1089f06    ewxample.com NS/MX/A
+  E0124  dns   dns     2026-11-02 20:04:05  unregistered  29     099a796f5bcdaa77    exampleb.com NS/MX/A
+  E0125  dns   dns     2026-11-02 20:04:05  unregistered  28     a411d5883d2c51fc    examplg.com NS/MX/A
+  E0126  dns   dns     2026-11-02 20:04:05  unregistered  35     6dd50077cbc0a77c    xn--eample-bsf.com NS/MX/A
+  E0127  dns   dns     2026-11-02 20:04:05  unregistered  28     03f2bdc0c5d07a01    exampke.com NS/MX/A
+  E0128  dns   dns     2026-11-02 20:04:05  unregistered  28     215b5aefb510ba0a    example.dev NS/MX/A
+  E0129  dns   dns     2026-11-02 20:04:05  unregistered  37     3d589fe64b2994bd    example-helpdesk.com NS/MX/A
+  E0130  dns   dns     2026-11-02 20:04:05  unregistered  28     9946671b4d0acf93    oxample.com NS/MX/A
+  E0131  dns   dns     2026-11-02 20:04:05  unregistered  29     77f8c073fd5b8095    exajmple.com NS/MX/A
+  E0132  dns   dns     2026-11-02 20:04:05  unregistered  29     16dbaad2febb81d1    examplec.com NS/MX/A
+  E0133  dns   dns     2026-11-02 20:04:05  unregistered  28     ae9875e8918043f0    examplm.com NS/MX/A
+  E0134  dns   dns     2026-11-02 20:04:05  unregistered  35     a1892f7ed22ccbd2    xn--xample-2of.com NS/MX/A
+  E0135  dns   dns     2026-11-02 20:04:05  unregistered  28     a97e65df3ebfc2df    exampl4.com NS/MX/A
+  E0136  dns   dns     2026-11-02 20:04:05  unregistered  27     b8cfbc916914553b    example.eu NS/MX/A
+  E0137  dns   dns     2026-11-02 20:04:05  unregistered  34     d5c589b3a1061bbd    example-login.com NS/MX/A
+  E0138  dns   dns     2026-11-02 20:04:05  unregistered  28     4a369f96b81a7eda    uxample.com NS/MX/A
+  E0139  dns   dns     2026-11-02 20:04:05  unregistered  29     16c68f1962073b81    exakmple.com NS/MX/A
+  E0140  dns   dns     2026-11-02 20:04:05  unregistered  29     cf5e7907ed9db9f2    examplef.com NS/MX/A
+  E0141  dns   dns     2026-11-02 20:04:05  unregistered  28     3cd5389398b00aef    exampme.com NS/MX/A
+  E0142  dns   dns     2026-11-02 20:04:05  unregistered  28     1e7fa6dc9a494349    exampld.com NS/MX/A
+  E0143  dns   dns     2026-11-02 20:04:05  unregistered  27     cded32a6af79ba44    example.in NS/MX/A
+  E0144  dns   dns     2026-11-02 20:04:05  unregistered  33     04bd4289c58a5dd2    example-mail.com NS/MX/A
+  E0145  dns   dns     2026-11-02 20:04:05  unregistered  29     46cef6941103b322    exam0ple.com NS/MX/A
+  E0146  dns   dns     2026-11-02 20:04:05  unregistered  29     96cc563873fa0ec1    exampleg.com NS/MX/A
+  E0147  dns   dns     2026-11-02 20:04:05  unregistered  28     c61fdcc21b54a545    exampne.com NS/MX/A
+  E0148  dns   dns     2026-11-02 20:04:05  unregistered  28     068e291a75a2f92e    examplr.com NS/MX/A
+  E0149  dns   dns     2026-11-02 20:04:05  unregistered  29     fabac7c644557ba8    example.info NS/MX/A
+  E0150  dns   dns     2026-11-02 20:04:05  unregistered  37     099241fa80b15367    example-official.com NS/MX/A
+  E0151  dns   dns     2026-11-02 20:04:05  unregistered  29     e7a5a25d4efcc256    examjple.com NS/MX/A
+  E0152  dns   dns     2026-11-02 20:04:05  unregistered  29     8799d8f8ff47082d    exampleh.com NS/MX/A
+  E0153  dns   dns     2026-11-02 20:04:05  unregistered  28     fdc6d52b800dc993    examqle.com NS/MX/A
+  E0154  dns   dns     2026-11-02 20:04:05  unregistered  28     3cbe1db03d0b3f28    exampls.com NS/MX/A
+  E0155  dns   dns     2026-11-02 20:04:05  unregistered  27     3d5fc247272e2650    example.io NS/MX/A
+  E0156  dns   dns     2026-11-02 20:04:05  unregistered  35     4b4018a80255998f    example-online.com NS/MX/A
+  E0157  dns   dns     2026-11-02 20:04:05  unregistered  29     edc2f2657e88bdc4    examkple.com NS/MX/A
+  E0158  dns   dns     2026-11-02 20:04:05  unregistered  29     93a8fafeb2e6e9ea    examplei.com NS/MX/A
+  E0159  dns   dns     2026-11-02 20:04:05  unregistered  28     9ce0fee191237f8c    examrle.com NS/MX/A
+  E0160  dns   dns     2026-11-02 20:04:05  unregistered  28     669c3db9421f2769    examplw.com NS/MX/A
+  E0161  dns   dns     2026-11-02 20:04:05  unregistered  29     42fac13dbaddf637    example.live NS/MX/A
+  E0162  dns   dns     2026-11-02 20:04:05  unregistered  32     36be7da3933a7ee1    example-pay.com NS/MX/A
+  E0163  dns   dns     2026-11-02 20:04:05  unregistered  29     c23d1c786cab328d    examlple.com NS/MX/A
+  E0164  dns   dns     2026-11-02 20:04:05  unregistered  29     e51258ca1fec3c9d    examplej.com NS/MX/A
+  E0165  dns   dns     2026-11-02 20:04:05  unregistered  28     6fe58f9459a2c728    examtle.com NS/MX/A
+  E0166  dns   dns     2026-11-02 20:04:05  unregistered  28     46ba4bb25576523c    exampoe.com NS/MX/A
+  E0167  dns   dns     2026-11-02 20:04:05  unregistered  27     88bac9adeb6fda3f    example.me NS/MX/A
+  E0168  dns   dns     2026-11-02 20:04:05  unregistered  35     ce15d2db52355d2d    example-portal.com NS/MX/A
+  E0169  dns   dns     2026-11-02 20:04:05  unregistered  29     54833bd68b8783b9    examnple.com NS/MX/A
+  E0170  dns   dns     2026-11-02 20:04:05  unregistered  29     2be5dafa9b8aab42    examplek.com NS/MX/A
+  E0171  dns   dns     2026-11-02 20:04:05  unregistered  28     ff94f64faae019e3    examxle.com NS/MX/A
+  E0172  dns   dns     2026-11-02 20:04:05  unregistered  28     7e446123345e7fa2    examppe.com NS/MX/A
+  E0173  dns   dns     2026-11-02 20:04:05  registered    79     9e9679409a145e6f    example.net NS/MX/A
+  E0174  dns   dns     2026-11-02 20:04:05  unregistered  35     34a9df5815af8276    example-secure.com NS/MX/A
+  E0175  dns   dns     2026-11-02 20:04:05  unregistered  29     cc53c2f9ed0b1675    examople.com NS/MX/A
+  E0176  dns   dns     2026-11-02 20:04:05  unregistered  29     8062f1f4159d4c16    examplel.com NS/MX/A
+  E0177  dns   dns     2026-11-02 20:04:05  unregistered  28     c51245cda0ffa2ca    exaople.com NS/MX/A
+  E0178  dns   dns     2026-11-02 20:04:05  unregistered  28     655f92d1f2b479ff    exanple.com NS/MX/A
+  E0179  dns   dns     2026-11-02 20:04:05  unregistered  31     c24dd0a9d5a62645    example.online NS/MX/A
+  E0180  dns   dns     2026-11-02 20:04:05  unregistered  36     2975050098da1361    example-service.com NS/MX/A
+  E0181  dns   dns     2026-11-02 20:04:05  unregistered  29     58c7302db99457ed    examp0le.com NS/MX/A
+  E0182  dns   dns     2026-11-02 20:04:05  unregistered  29     23366559fdb9505a    examplem.com NS/MX/A
+  E0183  dns   dns     2026-11-02 20:04:05  unregistered  28     d5412c49dc4c524d    excmple.com NS/MX/A
+  E0184  dns   dns     2026-11-02 20:04:05  unregistered  28     8d550270921f3810    exqmple.com NS/MX/A
+  E0185  dns   dns     2026-11-02 20:04:05  unregistered  28     ebf9b6af6dd95564    example.org NS/MX/A
+  E0186  dns   dns     2026-11-02 20:04:05  unregistered  35     ed1915949d5ffaca    example-signin.com NS/MX/A
+  E0187  dns   dns     2026-11-02 20:04:05  unregistered  29     7b7b1402e1cdab94    exampkle.com NS/MX/A
+  E0188  dns   dns     2026-11-02 20:04:05  unregistered  29     cbbe04012ce9d41f    examplen.com NS/MX/A
+  E0189  dns   dns     2026-11-02 20:04:05  unregistered  28     706332bb0ef8fd86    eyample.com NS/MX/A
+  E0190  dns   dns     2026-11-02 20:04:05  unregistered  28     f85083d15e28ee7f    exsmple.com NS/MX/A
+  E0191  dns   dns     2026-11-02 20:04:05  unregistered  28     be767f53c3bf0f24    example.pro NS/MX/A
+  E0192  dns   dns     2026-11-02 20:04:05  unregistered  32     3a958fc0573a6bcd    example-sso.com NS/MX/A
+  E0193  dns   dns     2026-11-02 20:04:05  unregistered  29     c7eb5ddf35b5221e    exampl3e.com NS/MX/A
+  E0194  dns   dns     2026-11-02 20:04:05  unregistered  29     266f7ac270c49353    exampleo.com NS/MX/A
+  E0195  dns   dns     2026-11-02 20:04:05  unregistered  28     677f8803e1e642f6    gxample.com NS/MX/A
+  E0196  dns   dns     2026-11-02 20:04:05  unregistered  28     e2ffb95a8f9e5405    exwmple.com NS/MX/A
+  E0197  dns   dns     2026-11-02 20:04:05  unregistered  27     a1915a9054833de6    example.ru NS/MX/A
+  E0198  dns   dns     2026-11-02 20:04:05  unregistered  36     eaa2e0e1e0ebe968    example-support.com NS/MX/A
+  E0199  dns   dns     2026-11-02 20:04:05  unregistered  29     3b4414bf054d791e    exampl4e.com NS/MX/A
+  E0200  dns   dns     2026-11-02 20:04:05  unregistered  29     63f0f566d99bb8c7    examplep.com NS/MX/A
+  E0201  dns   dns     2026-11-02 20:04:05  unregistered  28     2d9dc174bb254d64    mxample.com NS/MX/A
+  E0202  dns   dns     2026-11-02 20:04:05  unregistered  28     3ab68c26cfcdc0f4    exzmple.com NS/MX/A
+  E0203  dns   dns     2026-11-02 20:04:05  unregistered  33     ae13c80334aa6884    example.services NS/MX/A
+  E0204  dns   dns     2026-11-02 20:04:05  unregistered  35     9bc045372b8588d7    example-update.com NS/MX/A
+  E0205  dns   dns     2026-11-02 20:04:05  unregistered  29     7848b6a778ab3147    examplde.com NS/MX/A
+  E0206  dns   dns     2026-11-02 20:04:05  unregistered  29     c24c3800add471f4    exampleq.com NS/MX/A
+  E0207  dns   dns     2026-11-02 20:04:05  unregistered  28     ad5b4b34fc46472a    ezample.com NS/MX/A
+  E0208  dns   dns     2026-11-02 20:04:05  unregistered  29     86e6903683535e28    example.shop NS/MX/A
+  E0209  dns   dns     2026-11-02 20:04:05  unregistered  35     520d8d9bdf5d094d    example-verify.com NS/MX/A
+  E0210  dns   dns     2026-11-02 20:04:05  unregistered  29     7106139598596c45    example3.com NS/MX/A
+  E0211  dns   dns     2026-11-02 20:04:05  unregistered  29     47a64b3d1b3a86af    examplet.com NS/MX/A
+  E0212  dns   dns     2026-11-02 20:04:05  unregistered  28     9ec5b65961e06564    rxample.com NS/MX/A
+  E0213  dns   dns     2026-11-02 20:04:05  unregistered  29     a544421f2f8d72ca    example.site NS/MX/A
+  E0214  dns   dns     2026-11-02 20:04:05  unregistered  32     a1dd83fb183ff864    example-vpn.com NS/MX/A
+  E0215  dns   dns     2026-11-02 20:04:05  unregistered  29     4503c0212082f328    example4.com NS/MX/A
+  E0216  dns   dns     2026-11-02 20:04:05  unregistered  29     06be0acb61fd147d    exampleu.com NS/MX/A
+  E0217  dns   dns     2026-11-02 20:04:05  unregistered  28     3ff33182eb89aa82    sxample.com NS/MX/A
+  E0218  dns   dns     2026-11-02 20:04:05  unregistered  30     615c02cbc8159ecb    example.store NS/MX/A
+  E0219  dns   dns     2026-11-02 20:04:05  unregistered  32     3c9e509a116fd163    example-web.com NS/MX/A
+  E0220  dns   dns     2026-11-02 20:04:05  unregistered  29     3179de39e2710620    exampled.com NS/MX/A
+  E0221  dns   dns     2026-11-02 20:04:05  unregistered  29     34d058cf8a2a5224    examplev.com NS/MX/A
+  E0222  dns   dns     2026-11-02 20:04:05  unregistered  28     fbd4a482820303ec    wxample.com NS/MX/A
+  E0223  dns   dns     2026-11-02 20:04:05  unregistered  32     3739acd7bc472d93    example.support NS/MX/A
+  E0224  dns   dns     2026-11-02 20:04:05  unregistered  35     dc881666f78e31e6    exampleaccount.com NS/MX/A
+  E0225  dns   dns     2026-11-02 20:04:05  unregistered  29     2527d5513862fd35    exampler.com NS/MX/A
+  E0226  dns   dns     2026-11-02 20:04:05  unregistered  29     27f77a4492cf2125    examplex.com NS/MX/A
+  E0227  dns   dns     2026-11-02 20:04:05  unregistered  29     74e93caeb4694bb2    example.tech NS/MX/A
+  E0228  dns   dns     2026-11-02 20:04:05  unregistered  33     f24d5dd02edc4231    exampleadmin.com NS/MX/A
+  E0229  dns   dns     2026-11-02 20:04:05  unregistered  29     9f2c6f179e21fca3    examples.com NS/MX/A
+  E0230  dns   dns     2026-11-02 20:04:05  unregistered  29     724b2d133c2db104    exampley.com NS/MX/A
+  E0231  dns   dns     2026-11-02 20:04:05  unregistered  28     6e0b9014dd287639    example.top NS/MX/A
+  E0232  dns   dns     2026-11-02 20:04:05  unregistered  31     0de90cdd69ffedb3    exampleapp.com NS/MX/A
+  E0233  dns   dns     2026-11-02 20:04:05  unregistered  29     50474d4d0e380a0a    examplew.com NS/MX/A
+  E0234  dns   dns     2026-11-02 20:04:05  unregistered  29     807b82c9b0beb53d    examplez.com NS/MX/A
+  E0235  dns   dns     2026-11-02 20:04:05  unregistered  27     f60cc004c202c92a    example.tv NS/MX/A
+  E0236  dns   dns     2026-11-02 20:04:05  unregistered  32     dcfdd2959c4d9d14    exampleauth.com NS/MX/A
+  E0237  dns   dns     2026-11-02 20:04:05  unregistered  29     00c6b0efb538b395    examplke.com NS/MX/A
+  E0238  dns   dns     2026-11-02 20:04:05  unregistered  27     2e634b09ba8dc201    example.uk NS/MX/A
+  E0239  dns   dns     2026-11-02 20:04:05  unregistered  35     a61349fdab7b690b    examplebilling.com NS/MX/A
+  E0240  dns   dns     2026-11-02 20:04:05  unregistered  29     270dce4c70d9fac7    examploe.com NS/MX/A
+  E0241  dns   dns     2026-11-02 20:04:05  unregistered  27     91a43b50ec3e2278    example.us NS/MX/A
+  E0242  dns   dns     2026-11-02 20:04:05  unregistered  36     3a8be090e4bd4ae7    examplehelpdesk.com NS/MX/A
+  E0243  dns   dns     2026-11-02 20:04:05  unregistered  29     aa35e943369a1e84    examplpe.com NS/MX/A
+  E0244  dns   dns     2026-11-02 20:04:05  unregistered  28     813a87aaa3e154e5    example.xyz NS/MX/A
+  E0245  dns   dns     2026-11-02 20:04:05  unregistered  33     bb7fac85c6103d84    examplelogin.com NS/MX/A
+  E0246  dns   dns     2026-11-02 20:04:05  unregistered  29     a1295d6bcca5e85b    examplre.com NS/MX/A
+  E0247  dns   dns     2026-11-02 20:04:05  unregistered  32     b48eda5a70fc1a50    examplemail.com NS/MX/A
+  E0248  dns   dns     2026-11-02 20:04:05  unregistered  29     7c51aec8b00e3f1e    examplse.com NS/MX/A
+  E0249  dns   dns     2026-11-02 20:04:05  unregistered  36     75dea43d4b3aabbf    exampleofficial.com NS/MX/A
+  E0250  dns   dns     2026-11-02 20:04:05  unregistered  29     758b01678fea6af0    examplwe.com NS/MX/A
+  E0251  dns   dns     2026-11-02 20:04:05  unregistered  34     394c3420fcb84416    exampleonline.com NS/MX/A
+  E0252  dns   dns     2026-11-02 20:04:05  unregistered  29     6cdc9703dc912252    exampole.com NS/MX/A
+  E0253  dns   dns     2026-11-02 20:04:05  unregistered  31     7dd74e6cff211d22    examplepay.com NS/MX/A
+  E0254  dns   dns     2026-11-02 20:04:05  unregistered  29     029f6e072d786256    exanmple.com NS/MX/A
+  E0255  dns   dns     2026-11-02 20:04:05  unregistered  34     e4d807eff5ae7c1d    exampleportal.com NS/MX/A
+  E0256  dns   dns     2026-11-02 20:04:05  unregistered  29     87dff4696b49933b    exaqmple.com NS/MX/A
+  E0257  dns   dns     2026-11-02 20:04:05  unregistered  34     44cba13e67dd07a4    examplesecure.com NS/MX/A
+  E0258  dns   dns     2026-11-02 20:04:05  unregistered  29     6ec647298c146365    exasmple.com NS/MX/A
+  E0259  dns   dns     2026-11-02 20:04:05  unregistered  35     178dbc9a7d5b10f5    exampleservice.com NS/MX/A
+  E0260  dns   dns     2026-11-02 20:04:05  unregistered  29     b9de2a0d6d46d241    exawmple.com NS/MX/A
+  E0261  dns   dns     2026-11-02 20:04:05  unregistered  34     c11637795ce6ad25    examplesignin.com NS/MX/A
+  E0262  dns   dns     2026-11-02 20:04:05  unregistered  29     c351f97275c7ee15    exazmple.com NS/MX/A
+  E0263  dns   dns     2026-11-02 20:04:05  unregistered  31     9eff6bb52da5f216    examplesso.com NS/MX/A
+  E0264  dns   dns     2026-11-02 20:04:05  unregistered  29     daa69ad2005ab3e7    excample.com NS/MX/A
+  E0265  dns   dns     2026-11-02 20:04:05  unregistered  35     2e5dc08a7b935b2d    examplesupport.com NS/MX/A
+  E0266  dns   dns     2026-11-02 20:04:05  unregistered  29     c4ed5392bf64105f    exdample.com NS/MX/A
+  E0267  dns   dns     2026-11-02 20:04:05  unregistered  34     90d949e32ee6df75    exampleupdate.com NS/MX/A
+  E0268  dns   dns     2026-11-02 20:04:05  unregistered  29     4ca4c0ac1deb0d83    exqample.com NS/MX/A
+  E0269  dns   dns     2026-11-02 20:04:05  unregistered  34     ae9d6767f48039ab    exampleverify.com NS/MX/A
+  E0270  dns   dns     2026-11-02 20:04:05  unregistered  29     7d7fc0826bdba547    exsample.com NS/MX/A
+  E0271  dns   dns     2026-11-02 20:04:05  unregistered  31     b37ebcdb9a0a2110    examplevpn.com NS/MX/A
+  E0272  dns   dns     2026-11-02 20:04:05  unregistered  29     3129a7d546b5a132    exwample.com NS/MX/A
+  E0273  dns   dns     2026-11-02 20:04:05  unregistered  31     282f7c323e0c0009    exampleweb.com NS/MX/A
+  E0274  dns   dns     2026-11-02 20:04:05  unregistered  29     abfd1d45121a3309    exzample.com NS/MX/A
+  E0275  dns   dns     2026-11-02 20:04:05  unregistered  37     294ffc3898dbea72    helpdesk-example.com NS/MX/A
+  E0276  dns   dns     2026-11-02 20:04:05  unregistered  29     8d68e88be2160596    ezxample.com NS/MX/A
+  E0277  dns   dns     2026-11-02 20:04:05  unregistered  34     6f885c556e00037e    login-example.com NS/MX/A
+  E0278  dns   dns     2026-11-02 20:04:05  unregistered  29     42fe5ea6661dd94b    rexample.com NS/MX/A
+  E0279  dns   dns     2026-11-02 20:04:05  unregistered  33     797f50619b879f64    mail-example.com NS/MX/A
+  E0280  dns   dns     2026-11-02 20:04:05  unregistered  29     8dd8881b491c0a7f    sexample.com NS/MX/A
+  E0281  dns   dns     2026-11-02 20:04:05  unregistered  37     648fed185fb026f0    official-example.com NS/MX/A
+  E0282  dns   dns     2026-11-02 20:04:05  unregistered  29     7e9180174137b952    wexample.com NS/MX/A
+  E0283  dns   dns     2026-11-02 20:04:05  unregistered  35     29d5295879f6ca06    online-example.com NS/MX/A
+  E0284  dns   dns     2026-11-02 20:04:05  unregistered  32     093f1f40e12291bf    pay-example.com NS/MX/A
+  E0285  dns   dns     2026-11-02 20:04:05  unregistered  35     7cd79e89f56fabb6    portal-example.com NS/MX/A
+  E0286  dns   dns     2026-11-02 20:04:05  unregistered  35     1a68e06a818ee936    secure-example.com NS/MX/A
+  E0287  dns   dns     2026-11-02 20:04:05  unregistered  36     6fd1a0f49ac940b7    service-example.com NS/MX/A
+  E0288  dns   dns     2026-11-02 20:04:05  unregistered  35     34e34cf8b17be71d    signin-example.com NS/MX/A
+  E0289  dns   dns     2026-11-02 20:04:05  unregistered  32     b9966635e657002e    sso-example.com NS/MX/A
+  E0290  dns   dns     2026-11-02 20:04:05  unregistered  36     f917db1bb549cdab    support-example.com NS/MX/A
+  E0291  dns   dns     2026-11-02 20:04:05  unregistered  35     f8abd805a8e1a3a3    update-example.com NS/MX/A
+  E0292  dns   dns     2026-11-02 20:04:05  unregistered  35     9ad1133b398c9535    verify-example.com NS/MX/A
+  E0293  dns   dns     2026-11-02 20:04:05  unregistered  32     a7d491b6ce47634f    vpn-example.com NS/MX/A
+  E0294  dns   dns     2026-11-02 20:04:05  unregistered  32     51d86bb777a0aec2    web-example.com NS/MX/A
+  E0295  http  crtsh   2026-11-02 20:04:05  200           72     e33815f00639c533    http://127.0.0.1:43045/?q=examp1e.com&output=json
+  E0296  http  crtsh   2026-11-02 20:04:06  200           72     bd32b2dd470ee8de    http://127.0.0.1:43045/?q=exampl3.com&output=json
+  E0297  http  crtsh   2026-11-02 20:04:07  200           72     99533a0e90ec6682    http://127.0.0.1:43045/?q=exmple.com&output=json
+
+End of report. Every file in this folder is hashed in SHA256SUMS.txt.
