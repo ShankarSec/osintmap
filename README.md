@@ -138,7 +138,7 @@ For the detailed component inventory and design, see [`docs/ARCHITECTURE.md`](do
 
 ## Requirements
 
-- Go 1.22 or later
+- Go 1.24 or later (macOS binaries built with older Go versions are rejected by current macOS)
 - Linux, macOS, or Windows
 - Network access for public-source collection and DNS lookups
 - Optional: `govulncheck` for Go vulnerability checks

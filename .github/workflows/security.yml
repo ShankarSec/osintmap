@@ -16,7 +16,7 @@ jobs:
         with:
           go-version: stable
       - name: govulncheck
-        run: go run golang.org/x/vuln/cmd/govulncheck@v1.1.4 ./internal/... ./cmd/...
+        run: go run golang.org/x/vuln/cmd/govulncheck@v1.10.0 ./internal/... ./cmd/...
 
   staticcheck:
     runs-on: ubuntu-latest

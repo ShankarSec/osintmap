@@ -3,6 +3,7 @@ package repro
 import (
 	"os"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"testing"
 	"time"
@@ -187,9 +188,12 @@ func TestPhase10WriteLoadCorruption(t *testing.T) {
 	if _, err := Load(bad); err == nil {
 		t.Fatal("corrupt manifest accepted")
 	}
-	info, _ := os.Stat(filepath.Join(dir, "manifest.json"))
-	if info.Mode().Perm() != 0o600 {
-		t.Fatalf("unsafe manifest permissions %v", info.Mode().Perm())
+	// Windows does not expose Unix permission bits; mode assertions are POSIX-only.
+	if runtime.GOOS != "windows" {
+		info, _ := os.Stat(filepath.Join(dir, "manifest.json"))
+		if info.Mode().Perm() != 0o600 {
+			t.Fatalf("unsafe manifest permissions %v", info.Mode().Perm())
+		}
 	}
 }
 

@@ -12,7 +12,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
-        go: ["1.22", "stable"]   # oldest supported and current
+        go: ["1.24", "stable"]   # macOS 26 needs Go 1.24+ for LC_UUID support
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -27,7 +27,7 @@ jobs:
         run: go test ./...
       - name: govulncheck (standard-library CVEs of the toolchain)
         if: matrix.os == 'ubuntu-latest' && matrix.go == 'stable'
-        run: go run golang.org/x/vuln/cmd/govulncheck@v1.1.4 ./...
+        run: go run golang.org/x/vuln/cmd/govulncheck@v1.10.0 ./...
       - name: gofmt
         if: matrix.os == 'ubuntu-latest'
         run: test -z "$(gofmt -l .)"

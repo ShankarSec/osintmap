@@ -8,8 +8,10 @@ import (
 	"os"
 	"osintmap/internal/fsutil"
 	"path/filepath"
+	"runtime"
 	"sort"
 	"strings"
+	"sync"
 	"time"
 
 	"osintmap/internal/domain"
@@ -21,6 +23,11 @@ const (
 	KindLookalike = "lookalike"
 	idLayout      = "20060102T150405Z"
 )
+
+// updateMu serialises atomic replacements: on Windows os.Rename cannot replace
+// a file that is still held by another handle, so overlapping updates must not
+// race each other.
+var updateMu sync.Mutex
 
 type Store struct{ Dir string }
 
@@ -253,9 +260,28 @@ func (s Store) UpdateScan(e Entry, snap *model.Snapshot) error {
 		os.Remove(tmp)
 		return err
 	}
-	if err := os.Rename(tmp, e.Path); err != nil {
+	if err := replaceAtomic(tmp, e.Path); err != nil {
 		os.Remove(tmp)
 		return err
 	}
 	return nil
+}
+
+// replaceAtomic performs the final rename with a short retry on Windows where
+// an existing destination can briefly remain locked after a previous rename.
+func replaceAtomic(from, to string) error {
+	updateMu.Lock()
+	defer updateMu.Unlock()
+	var lastErr error
+	for attempt := 0; attempt < 5; attempt++ {
+		lastErr = os.Rename(from, to)
+		if lastErr == nil {
+			return nil
+		}
+		if runtime.GOOS != "windows" {
+			return lastErr
+		}
+		time.Sleep(time.Duration(attempt+1) * 10 * time.Millisecond)
+	}
+	return lastErr
 }

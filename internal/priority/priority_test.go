@@ -4,6 +4,7 @@ import (
 	"math"
 	"os"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"testing"
 	"time"
@@ -185,9 +186,12 @@ func TestPhase9AnalystDecisionsDoNotMutateScores(t *testing.T) {
 	if after[0].Value != scores[0].Value {
 		t.Fatal("analyst decision mutated the priority score")
 	}
-	info, _ := os.Stat(ds.path())
-	if info.Mode().Perm() != 0o600 {
-		t.Fatalf("unsafe decision store mode %v", info.Mode().Perm())
+	// Windows does not expose Unix permission bits; mode assertions are POSIX-only.
+	if runtime.GOOS != "windows" {
+		info, _ := os.Stat(ds.path())
+		if info.Mode().Perm() != 0o600 {
+			t.Fatalf("unsafe decision store mode %v", info.Mode().Perm())
+		}
 	}
 }
 

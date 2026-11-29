@@ -5,7 +5,7 @@ prebuilt binary: you build one small static Go binary yourself.
 
 ## 1. Prerequisites
 
-- Go 1.22 or newer (`go version`). Go 1.26.11 is verified.
+- Go 1.24 or newer (`go version`). Go 1.26.11 is verified; macOS requires 1.24+ so the linker emits the required LC_UUID load command.
 - No third-party Go dependencies — `go.mod` contains only the module name and
   Go version, so the build works offline.
 - A writable directory on your `PATH`. On this machine `~/.local/bin` already

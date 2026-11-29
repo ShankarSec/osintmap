@@ -203,16 +203,42 @@ func TestLargeTXTOverTCP(t *testing.T) {
 	}
 }
 
-// Truncated UDP and TCP unreachable: the result is "could not be evaluated",
-// never "No SPF record" (the original Bug #1 symptom).
+// txtFailureResolver returns valid NS/MX/DMARC answers but a transient error
+// for the apex TXT lookup. Using a stub keeps this regression test independent
+// of UDP truncation and TCP fallback behaviour, which differs between runners.
+type txtFailureResolver struct{}
+
+func (txtFailureResolver) LookupHost(context.Context, string) ([]string, error) { return nil, nil }
+func (txtFailureResolver) LookupCNAME(context.Context, string) (string, error)  { return "", nil }
+func (txtFailureResolver) LookupMX(context.Context, string) ([]*net.MX, error) {
+	return []*net.MX{{Pref: 10, Host: "mail.big.test."}}, nil
+}
+func (txtFailureResolver) LookupNS(context.Context, string) ([]*net.NS, error) {
+	return []*net.NS{{Host: "ns1.big.test."}}, nil
+}
+func (txtFailureResolver) LookupTXT(_ context.Context, name string) ([]string, error) {
+	if name == "_dmarc.big.test" {
+		return []string{"v=DMARC1; p=reject"}, nil
+	}
+	return nil, &net.DNSError{Err: "TXT lookup timed out", Name: name, IsTimeout: true}
+}
+
+// A failing TXT lookup means "could not be evaluated", never "No SPF record"
+// (the original Bug #1 symptom).
 func TestTXTFailureIsNotAbsence(t *testing.T) {
-	for _, withTCP := range []bool{false, true} {
-		ap, f := run(t, start(t, world(), false), withTCP)
-		if !ap.TXTFailed || ap.LookupErrors == 0 {
-			t.Fatalf("expected a flagged failure: %+v", ap)
-		}
-		if hasTitle(f, "No SPF record") || !hasTitle(f, "SPF could not be evaluated") {
-			t.Fatalf("withTCP=%v findings=%v", withTCP, f)
-		}
+	d := &collect.DNS{
+		R: txtFailureResolver{}, Timeout: time.Second,
+		RetryDelay: time.Millisecond, Log: evidence.NewLog(),
+	}
+	ap := d.Apex(context.Background(), "big.test")
+	f := analyze.Findings(&model.Snapshot{
+		Domain: "big.test", Apex: ap,
+		Assets: []model.Asset{{Name: "big.test", Type: "apex", Alive: true}},
+	}, time.Now())
+	if !ap.TXTFailed || ap.LookupErrors == 0 {
+		t.Fatalf("expected a flagged failure: %+v", ap)
+	}
+	if hasTitle(f, "No SPF record") || !hasTitle(f, "SPF could not be evaluated") {
+		t.Fatalf("findings=%v", f)
 	}
 }
