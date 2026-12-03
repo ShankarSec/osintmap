@@ -12,7 +12,6 @@ import (
 func TestSourceLabelOnPartialFailures(t *testing.T) {
 	g := &fakeGetter{
 		byURL: map[string][]byte{
-			// RDAP transport succeeded but the body is not JSON.
 			rdapBase + "1.1.1.1": []byte(`not json`),
 		},
 		err: map[string]error{
@@ -40,6 +39,7 @@ func TestSourceLabelOnPartialFailures(t *testing.T) {
 type ctxErrGetter struct{}
 
 func (ctxErrGetter) Get(ctx context.Context, _, _ string) ([]byte, string, error) {
+	<-ctx.Done()
 	return nil, "", ctx.Err()
 }
 

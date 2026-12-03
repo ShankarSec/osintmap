@@ -6,6 +6,7 @@ import (
 	"compress/gzip"
 	"os"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"testing"
 	"time"
@@ -78,7 +79,6 @@ func TestPhase8HashAndTamper(t *testing.T) {
 	if err != nil || !res.OK || !res.HashMatch {
 		t.Fatalf("verify failed: %+v %v", res, err)
 	}
-	// Tamper with case.json on disk.
 	dir, _ := s.caseDir(created.ID)
 	raw, _ := os.ReadFile(filepath.Join(dir, "case.json"))
 	os.WriteFile(filepath.Join(dir, "case.json"), []byte(strings.ReplaceAll(string(raw), "Integrity Test", "Tampered")), 0o600)
@@ -135,17 +135,18 @@ func TestPhase8PathSafetyAndPermissions(t *testing.T) {
 		t.Fatalf("unsafe name: %+v %v", created, err)
 	}
 	dir, _ := s.caseDir(created.ID)
-	info, _ := os.Stat(dir)
-	if info.Mode().Perm() != 0o700 {
-		t.Fatalf("unsafe dir mode %v", info.Mode().Perm())
-	}
-	for _, f := range []string{"case.json", "manifest.json"} {
-		fi, _ := os.Stat(filepath.Join(dir, f))
-		if fi.Mode().Perm() != 0o600 {
-			t.Fatalf("unsafe file mode %v for %s", fi.Mode().Perm(), f)
+	if runtime.GOOS != "windows" {
+		info, _ := os.Stat(dir)
+		if info.Mode().Perm() != 0o700 {
+			t.Fatalf("unsafe dir mode %v", info.Mode().Perm())
+		}
+		for _, f := range []string{"case.json", "manifest.json"} {
+			fi, _ := os.Stat(filepath.Join(dir, f))
+			if fi.Mode().Perm() != 0o600 {
+				t.Fatalf("unsafe file mode %v for %s", fi.Mode().Perm(), f)
+			}
 		}
 	}
-	// Symlinked case directory must be refused.
 	outside := t.TempDir()
 	link := filepath.Join(s.Dir, "linked-case")
 	os.MkdirAll(s.Dir, 0o700)
@@ -173,21 +174,15 @@ func TestPhase8ExportImportAndHostileBundles(t *testing.T) {
 	if err != nil || imported.Name != c.Name || len(imported.EvidenceRefs) != 2 {
 		t.Fatalf("import failed: %+v %v", imported, err)
 	}
-	// Corrupted bundle.
 	bad := filepath.Join(t.TempDir(), "bad.tar.gz")
 	os.WriteFile(bad, []byte("not gzip"), 0o600)
 	if _, err := s.Import(bad); err == nil {
 		t.Fatal("corrupt bundle accepted")
 	}
-	// Bundle with a traversal entry and a symlink must be refused.
 	for _, tc := range []struct {
 		name     string
 		typeflag byte
-	}{
-		{"../../etc/passwd", tar.TypeReg},
-		{"case.json", tar.TypeSymlink},
-		{"extra.txt", tar.TypeReg},
-	} {
+	}{{"../../etc/passwd", tar.TypeReg}, {"case.json", tar.TypeSymlink}, {"extra.txt", tar.TypeReg}} {
 		bundle := makeBundle(t, tc.name, tc.typeflag)
 		p := filepath.Join(t.TempDir(), "hostile.tar.gz")
 		os.WriteFile(p, bundle, 0o600)
@@ -221,15 +216,10 @@ func TestPhase8ReportSections(t *testing.T) {
 	c.Findings = []FindingRef{{ID: "F-001", Title: "finding", Asset: "example.com", Confidence: "high"}}
 	c.Relationships = []RelationshipRef{{ID: "R-001", Source: "domain:a", Dest: "ip:1", Type: "resolves"}}
 	c.SourceStatus = []SourceStatus{{Name: "dns", Status: "ok"}}
-	c.Notes = []Note{
-		{ID: "N-0001", Type: NoteQuestion, Text: "unresolved?", CreatedAt: p8now},
-		{ID: "N-0002", Type: NoteHypothesis, Text: "possible source conflict", CreatedAt: p8now.Add(time.Hour)},
-	}
+	c.Notes = []Note{{ID: "N-0001", Type: NoteQuestion, Text: "unresolved?", CreatedAt: p8now}, {ID: "N-0002", Type: NoteHypothesis, Text: "possible source conflict", CreatedAt: p8now.Add(time.Hour)}}
 	r := BuildReport(c, NewManifest(c, p8now))
 	text := RenderTXT(r)
-	for _, section := range []string{"EXECUTIVE SUMMARY", "INVESTIGATION SCOPE", "TIMELINE", "FINDINGS",
-		"EVIDENCE REFERENCES", "RELATIONSHIPS", "SOURCE RELIABILITY", "CONFLICTS", "LIMITATIONS",
-		"UNRESOLVED QUESTIONS", "INTEGRITY MANIFEST", "VERIFIED"} {
+	for _, section := range []string{"EXECUTIVE SUMMARY", "INVESTIGATION SCOPE", "TIMELINE", "FINDINGS", "EVIDENCE REFERENCES", "RELATIONSHIPS", "SOURCE RELIABILITY", "CONFLICTS", "LIMITATIONS", "UNRESOLVED QUESTIONS", "INTEGRITY MANIFEST", "VERIFIED"} {
 		if !strings.Contains(text, section) {
 			t.Fatalf("missing report section %s", section)
 		}
