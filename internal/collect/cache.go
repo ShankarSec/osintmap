@@ -72,6 +72,13 @@ func (c *Cache) Put(url string, status int, body []byte) {
 	if c == nil || c.ttl <= 0 {
 		return
 	}
+	// Reject oversized decoded responses before encoding or writing them.
+	// Also remove a stale entry for this URL so a new call cannot observe an
+	// old cached value after an oversized write is attempted.
+	if int64(len(body)) > MaxCacheEntrySize {
+		_ = os.Remove(c.path(url))
+		return
+	}
 	if err := os.MkdirAll(c.dir, fsutil.DirMode); err != nil {
 		return
 	}
