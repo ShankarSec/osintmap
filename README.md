@@ -1,393 +1,396 @@
+<div align="center">
+
 # OSINTMap
 
-**Attack Surface Intelligence Platform**  
-Created and developed by **Shankar M**
+**Evidence-Backed Attack Surface Intelligence & Change Tracking Platform**
 
-OSINTMap is a Go-based platform for passive attack-surface discovery, evidence-backed investigation, change tracking, and reporting. It combines a command-line interface with a local web workspace, helping security analysts understand an organisation's externally visible assets and investigate changes over time.
+*Created and developed by **Shankar M***
 
-**Core principle:** findings should be explainable, traceable to evidence, and presented with clear limitations.
+[![Release](https://img.shields.io/badge/Release-1.0.0--RC1-blue.svg?style=flat-square)](https://github.com/ShankarSec/osintmap)
+[![Go Version](https://img.shields.io/badge/Go-1.24%2B-00ADD8.svg?style=flat-square&logo=go&logoColor=white)](https://go.dev/)
+[![Architecture](https://img.shields.io/badge/Build-Zero--CGO%20Stdlib-success.svg?style=flat-square)](#requirements)
+[![Security Posture](https://img.shields.io/badge/Mode-Passive%20by%20Default-critical.svg?style=flat-square)](#security--collection-boundaries)
 
-> **Release status:** OSINTMap 1.0.0 — RC1 source release. Build the executable locally; this repository does not include prebuilt binaries. Run `osintmap version` to see the exact build version and commit.
+**Explainable findings • Traceable evidence • Cryptographic integrity • Local-first workspace**
+
+[Quick Start](#-quick-start) •
+[Capabilities](#-core-capabilities) •
+[Architecture](#-system-architecture) •
+[CLI Reference](#-cli-command-reference) •
+[Local Dashboard](#-local-dashboard) •
+[Security Boundaries](#-security--collection-boundaries)
+
+</div>
 
 ---
 
-## Contents
+## Overview
 
-- [Capabilities](#capabilities)
-- [Security and collection boundaries](#security-and-collection-boundaries)
-- [Architecture](#architecture)
-- [Requirements](#requirements)
-- [Build and quick start](#build-and-quick-start)
-- [CLI commands](#cli-commands)
-- [Reports and evidence](#reports-and-evidence)
-- [Configuration](#configuration)
-- [Local dashboard](#local-dashboard)
-- [Development and testing](#development-and-testing)
-- [Known limitations](#known-limitations)
-- [Responsible use](#responsible-use)
-- [Documentation](#documentation)
+**OSINTMap** is a Go-based attack surface intelligence platform built for passive discovery, evidence-backed investigation, longitudinal change tracking, and structured reporting. Combining a high-speed command-line interface with a loopback-bound local web workspace, it enables security analysts to map an organisation's external footprint, correlate phishing and exposure signals, and audit changes across time.
 
-## Capabilities
+> **Core Engineering Principle:** Every finding must be explainable, traceable to verifiable evidence, and presented alongside explicit collection limitations.
 
-### Attack-surface discovery
-- Collects host and certificate observations from public sources such as crt.sh, Cert Spotter, and AlienVault OTX.
-- Enriches discovered assets with DNS, RDAP, mail-authentication, and hosting-provider information.
-- Supports optional IP and ASN enrichment.
-- Identifies potential exposure and configuration issues, with evidence references and remediation guidance.
+> **Release Status (`v1.0.0-RC1`):** Source release. Prebuilt binaries are not bundled in this repository; compile locally from source and run `osintmap version` to inspect the exact build version and commit hash.
 
-### Investigation and change intelligence
-- Stores scan snapshots and compares observations across scans.
-- Tracks new, removed, and changed hosts, DNS records, certificates, and findings.
-- Generates look-alike domain candidates using typo, homoglyph, and related techniques.
-- Provides evidence-aware relationships, investigation paths, timelines, source reliability information, and coverage summaries.
-- Supports local investigation cases, analyst notes, prioritisation, replay, and comparison workflows.
+---
 
-### Exposure and phishing analysis
-- Optional leak-provider enrichment, including configurable providers and local breach-list matching.
-- `.eml` analysis for sender identity, authentication results, links, attachments, and campaign relationships.
-- DKIM signature verification and explainable risk scoring.
-- Attachment content is streamed for hashing; attachments are not executed.
+## Table of Contents
 
-### Reporting and integration
-- TXT, HTML, PDF, CSV, JSON, and graph-oriented outputs, depending on the command and options used.
-- Evidence records with source, timestamp, status, and SHA-256 metadata.
-- Report-folder integrity manifests and verification.
-- Local dashboard and read-only REST API endpoints.
+- [Core Capabilities](#-core-capabilities)
+- [Security & Collection Boundaries](#-security--collection-boundaries)
+- [System Architecture](#-system-architecture)
+- [Requirements](#-requirements)
+- [Quick Start](#-quick-start)
+- [CLI Command Reference](#-cli-command-reference)
+- [Reports & Evidence Assurance](#-reports--evidence-assurance)
+- [Configuration](#-configuration)
+- [Local Dashboard](#-local-dashboard)
+- [Development & Testing](#-development--testing)
+- [Known Limitations](#-known-limitations)
+- [Responsible Use](#-responsible-use)
+- [Documentation](#-documentation)
 
-## Security and collection boundaries
+---
 
-OSINTMap is designed for **passive collection by default**. It does not perform port scanning or brute-force discovery.
+## Core Capabilities
 
-Some options are not passive and must be enabled deliberately:
+| Domain | Key Features & Intelligence Workflows |
+| :--- | :--- |
+| **Attack-Surface Discovery** | • Aggregates host and certificate observations from **crt.sh**, **Cert Spotter**, and **AlienVault OTX**.<br>• Enriches assets with **DNS**, **RDAP**, mail-authentication (SPF/DKIM/DMARC), and hosting-provider metadata.<br>• Supports optional IP classification, ASN enrichment, and remediation-backed exposure detection. |
+| **Investigation & Change Intelligence** | • Persists point-in-time scan snapshots to track added, removed, or modified hosts, DNS records, and certificates.<br>• Generates look-alike domain candidates using typo, homoglyph, and permutation techniques.<br>• Maps evidence-aware relationships, bounded investigation paths, timelines, source reliability scores, and coverage blind spots.<br>• Supports local investigation cases, analyst notes, prioritisation, replay manifests, and cross-scan comparisons. |
+| **Exposure & Phishing Analysis** | • Integrates optional third-party leak providers and offline breach-list matching.<br>• Inspects `.eml` messages for sender identity, authentication headers, embedded links, attachments, and campaign links.<br>• Performs DKIM signature verification and explainable risk scoring while streaming attachments safely without disk extraction or execution. |
+| **Reporting & Integration** | • Exports multi-format bundles (**TXT**, **HTML**, **PDF**, **CSV**, **JSON**, and **Graphviz DOT**).<br>• Attaches structured evidence records (source, timestamp, status, SHA-256) and report-folder integrity manifests.<br>• Serves a local web workspace backed by a read-only REST API. |
 
-- `--probe` makes limited HTTP(S) requests to discovered public hosts. It is not a crawler or port scanner. Use it only for systems you own or are authorised to assess.
-- `--leaks` and the `leaks` command send the queried domain to the configured third-party providers. These lookups are opt-in.
-- DNS queries are sent to the configured system resolver or the resolver specified in configuration.
+---
 
-Other security-oriented design properties documented by the project include:
+## Security & Collection Boundaries
 
-- The local web interface binds to `127.0.0.1`.
-- Host validation, CSRF checks, role-based access controls, rate limits, and a strict Content Security Policy protect the web interface.
-- Untrusted indicators are defanged in human-readable reports and the UI.
-- E-mail attachments are not executed or extracted to disk by the analyzer.
-- Local data and report files are created with restrictive permissions where supported by the operating system.
-- Evidence and report manifests support integrity checking.
+OSINTMap operates strictly via **passive collection by default**—it does not perform port scanning or brute-force enumeration. Active or third-party-disclosing actions require explicit opt-in flags:
 
-**Important:** SHA-256 manifests can detect changes relative to the manifest. They do not protect against an attacker who can modify both the report files and the manifest. Store a trusted copy of the manifest separately when independent integrity assurance is required.
+| Flag / Mechanism | Operational Behaviour & Scope |
+| :--- | :--- |
+| `--probe` *(Opt-in)* | Sends limited HTTP(S) requests to discovered public hosts. **Not a crawler or port scanner.** Use strictly on authorised assets. |
+| `--leaks` / `leaks` *(Opt-in)* | Transmits the queried domain to configured external leak providers. |
+| DNS Resolution | Sends DNS queries to your configured system resolver or a custom `--dns-server`. |
 
-## Architecture
+### Defensive Design Controls
+- **Loopback Isolation:** The local web dashboard binds exclusively to `127.0.0.1`.
+- **Web Hardening:** Enforces Host header validation, CSRF protection, role-based access control (`ui_role`), rate limiting, and a strict Content Security Policy (CSP).
+- **Indicator Defanging:** Untrusted URLs, IPs, and domains are automatically defanged in human-readable reports and UI views.
+- **Safe Attachment Handling:** E-mail attachments are streamed in memory for hashing and are never extracted to disk or executed.
+- **Restrictive File Permissions:** Local data stores and report directories are written with restrictive OS-level permissions where supported.
+
+> **Integrity Notice:** `SHA256SUMS.txt` manifests detect tampering relative to the recorded hashes, but cannot prevent modification if an adversary compromises both the report files and the manifest itself. Store a detached copy of the manifest in a trusted location when independent tamper-evidence is required.
+
+---
+
+## System Architecture
 
 ```mermaid
 flowchart TB
-    CLI["CLI<br/>cmd/osintmap"]
-    UI["Local dashboard<br/>internal/web"]
+    CLI["CLI Entrypoint<br/>cmd/osintmap"]
+    UI["Local Dashboard<br/>internal/web"]
 
-    subgraph Collection["Collection"]
-        PUB["Public intelligence sources"]
-        DNS["DNS and RDAP"]
-        LOOK["Look-alike analysis"]
-        LEAK["Optional leak providers"]
+    subgraph Collection["1. Passive & Opt-In Collection"]
+        PUB["Public Intelligence Sources"]
+        DNS["DNS & RDAP"]
+        LOOK["Look-Alike Analysis"]
+        LEAK["Optional Leak Providers"]
     end
 
-    subgraph Analysis["Local analysis"]
-        FIND["Findings and enrichment"]
-        MAIL["Mail authentication and phishing analysis"]
-        RISK["Explainable risk scoring"]
+    subgraph Analysis["2. Local Analysis Engine"]
+        FIND["Findings & Enrichment"]
+        MAIL["Mail Auth & Phishing Analysis"]
+        RISK["Explainable Risk Scoring"]
     end
 
-    subgraph Evidence["Storage and assurance"]
-        STORE["Snapshot store"]
-        EVID["Evidence records and SHA-256"]
-        VERIFY["Verify, replay and compare"]
+    subgraph Evidence["3. Storage & Cryptographic Assurance"]
+        STORE["Snapshot Store"]
+        EVID["Evidence Records & SHA-256"]
+        VERIFY["Verify, Replay & Compare"]
     end
 
-    subgraph Output["Outputs"]
-        REPORT["TXT, HTML, PDF, CSV and JSON"]
-        API["REST API"]
-        WORKSPACE["Local investigation workspace"]
+    subgraph Output["4. Reporting & Workspace Outputs"]
+        REPORT["TXT, HTML, PDF, CSV, JSON, DOT"]
+        API["Read-Only REST API"]
+        WORKSPACE["Local Investigation Workspace"]
     end
 
-    CLI --> PUB
-    CLI --> DNS
-    CLI --> LOOK
-    CLI --> LEAK
-    PUB --> FIND
-    DNS --> FIND
+    CLI --> PUB & DNS & LOOK & LEAK
+    PUB & DNS --> FIND
     LOOK --> FIND
     LEAK --> RISK
-    FIND --> MAIL
-    FIND --> RISK
-    MAIL --> RISK
-    RISK --> STORE
-    FIND --> EVID
-    MAIL --> EVID
-    RISK --> EVID
-    STORE --> EVID
-    EVID --> VERIFY
-    STORE --> REPORT
-    EVID --> REPORT
+    FIND --> MAIL & RISK & EVID
+    MAIL --> RISK & EVID
+    RISK --> STORE & EVID
+    STORE --> EVID & REPORT & API
+    EVID --> VERIFY & REPORT
     UI --> API
-    API --> STORE
     API --> WORKSPACE
     REPORT --> API
 ```
 
-The CLI and local dashboard are the main entry points. Collection results are analysed locally, stored as snapshots, and associated with evidence records. Reports and dashboard views use the stored investigation data.
+For a complete component breakdown, see [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) and [`docs/platform/README.md`](docs/platform/README.md).
 
-For the detailed component inventory and design, see [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) and [`docs/platform/README.md`](docs/platform/README.md).
+---
 
 ## Requirements
 
-- Go 1.24 or later (macOS binaries built with older Go versions are rejected by current macOS)
-- Linux, macOS, or Windows
-- Network access for public-source collection and DNS lookups
-- Optional: `govulncheck` for Go vulnerability checks
+- **Go:** `1.24` or later *(macOS binaries compiled with older Go toolchains are rejected by modern macOS releases)*
+- **Operating System:** Linux, macOS, or Windows
+- **Network:** Outbound internet access for public-source queries and DNS resolution
+- **Optional:** [`govulncheck`](https://pkg.go.dev/golang.org/x/vuln/cmd/govulncheck) for dependency vulnerability auditing
 
-The project is implemented using the Go standard library and is designed to build without CGO.
+> Built purely on the **Go standard library** with **zero CGO dependencies** for clean, portable compilation.
 
-## Build and quick start
+---
 
-Clone the repository and build the executable:
+## Quick Start
+
+### 1. Clone & Build
 
 ```bash
 git clone https://github.com/ShankarSec/osintmap.git
 cd osintmap
 
+# Linux / macOS
 go build -o osintmap ./cmd/osintmap
-```
 
-On Windows:
-
-```powershell
+# Windows (PowerShell)
 go build -o osintmap.exe ./cmd/osintmap
 ```
 
-Alternatively, build the cross-platform release outputs using the project script:
+To build cross-platform release artifacts:
 
 ```bash
 sh scripts/build.sh
 ```
 
-Run an initial scan:
+### 2. Run Your First Scan
 
 ```bash
+# Standard passive scan
 ./osintmap scan example.com
-```
 
-Generate additional report formats and run optional look-alike analysis:
-
-```bash
+# Full scan with look-alike domain generation and all report formats
 ./osintmap scan example.com --lookalikes --report all
 ```
 
-Open the local dashboard:
+*(On Windows, substitute `.\osintmap.exe` for `./osintmap`.)*
+
+### 3. Launch the Local Dashboard
 
 ```bash
 ./osintmap ui
 ```
 
-Then open `http://127.0.0.1:8787/` in your browser.
+Navigate to **`http://127.0.0.1:8787/`** in your browser. Reports are saved by default under `~/reports/` (printed in the CLI summary after each run).
 
-On Windows, use `.\osintmap.exe` in place of `./osintmap`.
+---
 
-Reports are written beneath the configured reports directory. By default, this is `~/reports/`. The CLI prints the resolved output path after a run.
+## CLI Command Reference
 
-## CLI commands
+### Discovery & Enrichment
+| Command | Purpose |
+| :--- | :--- |
+| `scan <domain>` | Run passive attack-surface discovery, analysis, and report generation. |
+| `lookalike <domain>` | Generate and evaluate typo, homoglyph, and look-alike domain candidates. |
+| `leaks <domain>` | Enrich the latest stored scan using configured leak providers or local lists. |
+| `ipintel <ip>` | Classify an IP address and query reverse-DNS, RDAP, and ASN metadata. |
+| `email <file\|folder>` | Analyse one or more `.eml` messages for authentication, links, and phishing signals. |
 
-| Command | Description |
-|---|---|
-| `scan <domain>` | Run passive discovery, analysis, and report generation. |
-| `lookalike <domain>` | Generate and assess look-alike domain candidates. |
-| `diff <domain>` | Compare stored scans and show changes. |
-| `report <domain>` | Re-render reports from a stored scan. |
-| `leaks <domain>` | Enrich the latest stored scan using configured leak providers. |
-| `email <file\|folder>` | Analyse one or more `.eml` files. |
-| `ui` | Start the loopback-only local dashboard. |
-| `history <domain>` | List stored scans. |
-| `ipintel <ip>` | Classify an IP and retrieve available reverse-DNS, RDAP, and ASN information. |
-| `investigate <domain>` | Explore evidence-backed relationships from stored scan data. |
-| `investigate paths <domain>` | Rank bounded investigation paths. |
-| `timeline <domain>` | Show historical observations and investigation events. |
-| `evidence <domain>` | Show, export, verify, and inspect evidence lineage or quality. |
-| `sources <operation> <domain>` | Inspect source reliability, conflicts, or status. |
-| `case <operation>` | Create and manage local investigation workspaces. |
-| `prioritize <domain>` | Review explainable priorities and passive recommendations. |
-| `replay <domain>` | Create or verify a reproducibility manifest. |
-| `compare <domain>` | Compare two stored investigations. |
-| `coverage <domain>` | Review collection coverage, blind spots, and metrics. |
-| `final-report <domain>` | Compose stored investigation phases into a consolidated report. |
-| `verify <folder>` | Verify a report folder against its SHA-256 manifest. |
-| `trend <domain>` | Review risk, host, and finding trends across stored scans. |
-| `init` | Write a default configuration file. |
-| `version`, `help` | Display version information or command help. |
+### Investigation, Tracking & Assurance
+| Command | Purpose |
+| :--- | :--- |
+| `diff <domain>` | Compare stored snapshots and highlight added, removed, or changed assets. |
+| `history <domain>` | List historical scans stored for a target domain. |
+| `trend <domain>` | Analyse risk score, host count, and finding trends across scans. |
+| `investigate <domain>` | Explore evidence-backed asset relationships from stored scan data. |
+| `investigate paths <domain>` | Rank bounded investigation paths across correlated evidence. |
+| `timeline <domain>` | View chronological observations and investigation events. |
+| `evidence <domain>` | Inspect, export, verify, and audit evidence lineage and quality. |
+| `sources <operation> <domain>` | Inspect source reliability metrics, conflicts, and collection status. |
+| `coverage <domain>` | Review collection coverage, blind spots, and operational metrics. |
+| `prioritize <domain>` | Review explainable risk priorities and passive remediation steps. |
+| `case <operation>` | Create and manage local investigation workspaces and analyst notes. |
+| `compare <domain>` | Compare two stored investigations side-by-side. |
+| `replay <domain>` | Generate or validate a scan reproducibility manifest. |
 
-For command-specific flags and examples, use:
+### Reporting, Integrity & Utilities
+| Command | Purpose |
+| :--- | :--- |
+| `report <domain>` | Re-render report outputs from an existing stored scan. |
+| `final-report <domain>` | Compile stored investigation phases into a consolidated final report. |
+| `verify <folder>` | Verify all files in a report directory against `SHA256SUMS.txt`. |
+| `ui` | Start the loopback-only (`127.0.0.1`) local web dashboard. |
+| `init` | Generate a default JSON configuration file. |
+| `version` / `help` | Display build version metadata or command-specific usage flags. |
 
-```bash
-./osintmap help
-./osintmap scan --help
-```
+> **Global Flags:** `--quiet`, `--verbose`, `--config <path>`, `--out <dir>`, `--dns-server <addr>`, `--workers <n>`
 
-Common flags include `--quiet`, `--verbose`, `--config`, `--out`, `--dns-server`, and `--workers`.
+---
 
-## Reports and evidence
+## Reports & Evidence Assurance
 
-A typical domain scan creates a timestamped report directory:
+Each domain scan writes a timestamped output bundle under `reports/<domain>/<date_time>/`:
 
 ```text
 reports/
 └── example.com/
-    └── <date_time>/
-        ├── report.txt
-        ├── report.html
-        ├── report.pdf
-        ├── assets.csv
-        ├── findings.csv
-        ├── graph.json
-        ├── graph.dot
-        ├── evidence.json
-        ├── snapshot.json
-        ├── diff.json
-        └── SHA256SUMS.txt
+    └── 2026-12-03_19-00-00/
+        ├── report.txt        # Structured, defanged plain-text summary
+        ├── report.html       # Self-contained interactive HTML report
+        ├── report.pdf        # Formatted PDF report for stakeholder sharing
+        ├── assets.csv        # Spreadsheet export (with CSV formula-injection protection)
+        ├── findings.csv      # Findings export (with CSV formula-injection protection)
+        ├── graph.json        # Machine-readable entity relationship graph
+        ├── graph.dot         # Graphviz DOT file for visual rendering
+        ├── evidence.json     # Cryptographically hashed evidence lineage records
+        ├── snapshot.json     # Point-in-time state snapshot for diffing/replay
+        ├── diff.json         # Delta comparison against previous scan
+        └── SHA256SUMS.txt    # Cryptographic integrity manifest
 ```
 
-The exact files depend on the command and options used. For example, look-alike reports, raw collection data, and e-mail analysis bundles are produced only when the relevant features are requested.
-
-Verify a report folder with:
+Verify report integrity at any time:
 
 ```bash
 ./osintmap verify "reports/example.com/<date_time>"
 ```
 
-The report formats are intended for different workflows:
+> **Safety Warning:** Human-readable formats (`TXT`, `HTML`, `PDF`) defang indicators. Machine-readable files (`JSON`, `CSV`, `DOT`) preserve raw indicators for downstream tooling—treat them as active observables and do not open unknown URLs directly in a browser.
 
-- **TXT:** structured, readable investigation output.
-- **HTML:** self-contained report with navigation and visual summaries.
-- **PDF:** formatted report suitable for sharing.
-- **CSV:** spreadsheet-friendly exports with formula-injection protection.
-- **JSON:** machine-readable investigation and evidence data.
-- **DOT:** graph data that can be rendered with Graphviz.
-
-Human-readable output defangs URLs, domains, and other indicators. Machine-readable files may retain raw indicators for downstream tooling. Treat those files as potentially clickable or active data; do not open unknown indicators in a browser.
+---
 
 ## Configuration
 
-Create a default configuration file:
+Generate a baseline configuration file:
 
 ```bash
 ./osintmap init
 ```
 
-OSINTMap uses JSON configuration. The application checks the current directory and then the per-user configuration location. Unknown configuration keys are rejected.
+OSINTMap loads JSON configuration from the current working directory first, falling back to the per-user configuration directory. Unknown keys are strictly rejected at startup.
 
-Common settings include:
+| Key | Description |
+| :--- | :--- |
+| `data_dir` | Directory path for persisted scan snapshots and evidence stores. |
+| `reports_dir` | Output directory for generated report bundles (default: `~/reports/`). |
+| `sources` | List of enabled passive intelligence sources. |
+| `workers` | Maximum concurrent worker goroutines. |
+| `rate_limit_ms` | Minimum delay (in milliseconds) between requests to the same host. |
+| `cache_ttl_minutes` | Local response cache TTL (`0` disables caching). |
+| `dns_server` | Custom DNS resolver IP/port override. |
+| `api_keys` | API credentials map for authenticated intelligence providers. |
+| `leak_providers` | Enabled providers for opt-in leak enrichment. |
+| `leaks_file` | Path to a local breach list for offline matching. |
+| `max_attachment_mb` | Maximum e-mail attachment size processed during `.eml` analysis. |
+| `protected_domains` | Target domains monitored during look-alike detection. |
+| `protected_brands` | Brand keywords monitored during impersonation analysis. |
+| `ui_port` | Local web dashboard port (default: `8787`). |
+| `ui_role` | Role-based access profile enforced by the local dashboard. |
 
-| Setting | Purpose |
-|---|---|
-| `data_dir` | Location for stored scan data. |
-| `reports_dir` | Location for generated reports. |
-| `sources` | Passive collection sources used by scans. |
-| `workers` | Number of concurrent workers. |
-| `rate_limit_ms` | Minimum delay between requests to the same host. |
-| `cache_ttl_minutes` | Cache lifetime; `0` disables caching. |
-| `dns_server` | Optional DNS resolver address. |
-| `api_keys` | Credentials for providers that require an API key. |
-| `leak_providers` | Providers enabled for optional leak enrichment. |
-| `leaks_file` | Local breach-list input for offline matching. |
-| `max_attachment_mb` | Attachment size limit for e-mail analysis. |
-| `protected_domains` | Domains to protect during look-alike analysis. |
-| `protected_brands` | Brand names to protect during impersonation analysis. |
-| `ui_port` | Local dashboard port; default `8787`. |
-| `ui_role` | Access profile used by the local dashboard. |
+Refer to [`osintmap.example.json`](osintmap.example.json) for a full template. Never commit live API keys, private breach datasets, or internal target lists to version control.
 
-See [`osintmap.example.json`](osintmap.example.json) for the complete example configuration. Do not commit real API keys, private breach lists, or organisation-specific configuration.
+---
 
-## Local dashboard
+## Local Dashboard
 
-Start the dashboard with:
+Start the web interface:
 
 ```bash
 ./osintmap ui
 ```
 
-The dashboard is served locally and uses data already stored by OSINTMap. It includes investigation views such as the command centre, report library, asset inventory, findings, evidence, timeline, global search, exports, and settings.
+The dashboard operates offline against stored OSINTMap snapshots and provides dedicated views for:
+- **Command Centre** & **Global Search**
+- **Asset Inventory**, **Findings**, & **Evidence Lineage**
+- **Historical Timeline**, **Report Library**, **Exports**, & **Settings**
 
-The dashboard is not intended to be exposed directly to the public internet. Keep it bound to loopback and do not bypass its access controls.
+> **Deployment Warning:** The local dashboard is engineered strictly for single-user loopback access (`127.0.0.1`). Do not expose it to untrusted networks or bypass its built-in access controls.
 
-## Development and testing
+---
 
-Format, vet, and test the project:
+## Development & Testing
+
+### Quality & Test Suite
 
 ```bash
+# Check formatting and static vet rules
 gofmt -l .
 go vet ./...
+
+# Run unit tests and race detector
 go test ./... -count=1
 go test -race ./... -count=1
-```
 
-Optional vulnerability check:
-
-```bash
+# Optional vulnerability check
 govulncheck ./...
 ```
 
-Generate the fictional sample report bundle:
+### Generate Sample Bundle
 
 ```bash
 make sample
 ```
 
-`make sample` overwrites the sample report output and its manifest. Do not run it over preserved release examples unless that replacement is intentional.
+*(Note: `make sample` overwrites the fictional sample report bundle and its SHA-256 manifest in `examples/`.)*
 
-The main source layout is:
+### Repository Layout
 
 ```text
-cmd/osintmap/       Application entry point
-internal/           Packages with colocated *_test.go files
-docs/               Architecture, platform and implementation documentation
-examples/           Fictional sample data and reports
-testdata/           Test fixtures
-scripts/            Build and project scripts
+cmd/osintmap/       # CLI application entrypoint
+internal/           # Core packages and colocated *_test.go suites
+docs/               # Architecture, platform design, and known-issues documentation
+examples/           # Fictional sample datasets and reference reports
+testdata/           # Automated test fixtures
+scripts/            # Build and release helper scripts
 ```
-
-## Known limitations
-
-OSINTMap reports collection failures and incomplete results rather than treating them as proof that an issue is absent. Results depend on public-source availability, DNS behaviour, provider limits, and the quality of the collected data.
-
-Important limitations documented for this release include:
-
-- Public providers can be slow, rate-limited, unavailable, or change their response formats.
-- Live response formats for some leak providers have been tested against mocks rather than independently validated against every live service.
-- Look-alike ownership assessments are heuristic; shared hosting, IP addresses, or name servers do not prove common ownership.
-- The built-in multi-part TLD list is not a complete Public Suffix List.
-- E-mail clustering uses the sending IP rather than ASN enrichment when no offline ASN database is available. Received headers can be forged.
-- Some e-mail character sets and Unicode confusables are not fully covered.
-- The dependency-free PDF writer has limited font and character-set support.
-- Windows and macOS runtime testing, and GitHub Actions execution, were not confirmed in the validation record described by the project documentation.
-- `staticcheck` was unavailable in the documented build environment and is not claimed as executed.
-
-See [`docs/v2/KNOWN_ISSUES.md`](docs/v2/KNOWN_ISSUES.md) for the current detailed list. Review that document before relying on the tool in an operational environment.
-
-## Responsible use
-
-Use OSINTMap only for legitimate security research and assessments. You are responsible for ensuring that your collection activities comply with applicable laws, provider terms, and organisational policies.
-
-- Assess only domains and systems you own or are authorised to assess.
-- Obtain explicit permission before using the optional `--probe` functionality.
-- Understand that optional leak-provider lookups disclose the queried domain to third parties.
-- Protect generated reports and machine-readable evidence; they may contain sensitive organisational information.
-- Do not interpret heuristic scores, correlations, or look-alike matches as proof of compromise or malicious activity.
-
-## Documentation
-
-- [`installguide.md`](installguide.md) — step-by-step install and build guide.
-- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — technical architecture.
-- [`docs/platform/README.md`](docs/platform/README.md) — platform design and references.
-- [`docs/v2/KNOWN_ISSUES.md`](docs/v2/KNOWN_ISSUES.md) — known limitations.
-- [`osintmap.example.json`](osintmap.example.json) — example configuration.
 
 ---
 
-**OSINTMap**  
-Created and developed by **Shankar M**  
-GitHub: [ShankarSec/osintmap](https://github.com/ShankarSec/osintmap)
+## Known Limitations
+
+OSINTMap explicitly surfaces collection errors and coverage gaps rather than treating missing data as proof of safety. Key limitations in `v1.0.0-RC1` include:
+
+- **Upstream Provider Variability:** Public intelligence sources may experience latency, rate limits, downtime, or unannounced schema changes.
+- **Mock-Validated Leak Formats:** Live response schemas for certain leak providers have been validated against mock fixtures rather than every live upstream service.
+- **Heuristic Look-Alike Attribution:** Shared IP addresses, hosting providers, or name servers between look-alike domains suggest correlation, not definitive common ownership.
+- **Partial Public Suffix Coverage:** The built-in multi-part TLD list is not a full replacement for the complete Public Suffix List (PSL).
+- **E-Mail Header & ASN Constraints:** E-mail campaign clustering falls back to sending IP when no offline ASN database is configured, and `Received` headers can be spoofed. Some legacy charsets and Unicode confusables are not yet covered.
+- **PDF Writer Constraints:** The zero-dependency PDF generator supports a limited set of fonts and character encodings.
+- **Platform Validation Scope:** Runtime execution on Windows/macOS, GitHub Actions CI workflows, and `staticcheck` linting were not verified in the documented release environment.
+
+Review [`docs/v2/KNOWN_ISSUES.md`](docs/v2/KNOWN_ISSUES.md) in full before operational deployment.
+
+---
+
+## Responsible Use
+
+OSINTMap is built exclusively for authorised security assessments, defensive monitoring, and legitimate research. Users are solely responsible for adhering to applicable laws, provider Terms of Service, and organisational governance:
+
+- Only scan or investigate domains and infrastructure you own or have explicit written authorisation to assess.
+- Obtain explicit permission before enabling active `--probe` HTTP(S) checks.
+- Remember that `--leaks` queries transmit target domain names to external third-party services.
+- Safeguard generated reports and `evidence.json` files, as they contain sensitive reconnaissance data.
+- Treat heuristic risk scores, correlations, and look-alike candidates as investigative leads—never as standalone proof of compromise or malicious intent.
+
+---
+
+## Documentation
+
+| Document | Description |
+| :--- | :--- |
+| [`installguide.md`](installguide.md) | Step-by-step installation and compilation instructions |
+| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | System architecture and internal data flow |
+| [`docs/platform/README.md`](docs/platform/README.md) | Platform design specifications and references |
+| [`docs/v2/KNOWN_ISSUES.md`](docs/v2/KNOWN_ISSUES.md) | Detailed known issues and operational caveats |
+| [`osintmap.example.json`](osintmap.example.json) | Complete annotated configuration template |
+
+---
+
+<div align="center">
+
+**OSINTMap** • Created and developed by **Shankar M**  
+[github.com/ShankarSec/osintmap](https://github.com/ShankarSec/osintmap)
+
+</div>
